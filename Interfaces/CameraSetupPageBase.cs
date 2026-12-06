@@ -96,7 +96,8 @@ namespace Interfaces
                 AutoSize = true,
                 UseMnemonic = false,    // URLs contain '&'
                 MaximumSize = new System.Drawing.Size(360, 0),
-                ForeColor = System.Drawing.SystemColors.GrayText,
+                ForeColor = System.Drawing.Color.FromArgb(48, 48, 48),   // readable on the grey form background
+                Font = new System.Drawing.Font(System.Drawing.SystemFonts.DefaultFont, System.Drawing.FontStyle.Italic),
                 Margin = new Padding(3, 0, 3, 6),
             };
             return AddRow(null, hint, false);
