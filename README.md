@@ -12,6 +12,7 @@ VideoServer provides a modular framework for connecting to IP cameras, capturing
 - **Cameras from a web link**: any page with video, opened like in a browser and captured frame by frame
 - Real‑time video stream acquisition, recording to disk
 - WinForms interface for monitoring and control, camera map (OpenStreetMap)
+- **Ukrainian and English interface**, chosen in *Settings* (applied after a restart)
 - Modular architecture with clear interface boundaries
 - DirectShow support for local video devices
 - **Motion detection module for identifying activity in the frame**
@@ -62,6 +63,11 @@ The **NetSDK** mode (Dahua private protocol, port 37777, the one the Dahua web p
 put the x64 NetSDK DLLs (`dhnetsdk.dll`, `dhplay.dll` and their dependencies) next to `VideoServer.exe`,
 into a `DahuaSDK` subfolder, or into the folder named by the `DAHUA_NETSDK_DIR` environment variable.
 
+## Interface language
+The interface is Ukrainian or English: *Settings → Interface language*, applied at the next start (on first start the Windows language decides). The Ukrainian text in the code is the key; translations live in `Interfaces/Lang/en.txt` as lines `Ukrainian text = translation`. Forms are translated with `L.Apply(form)` after `InitializeComponent()`, texts set in code go through `L.T("...")`. A text missing from the file stays Ukrainian.
+
+![Add camera in English](docs/images/add-camera-en.png)
+
 ## Project Structure
 | Directory | Description |
 |-----------|-------------|
@@ -78,7 +84,8 @@ A plugin is a class library in `Cameras/` that outputs to `bin\Debug` / `bin\Rel
 - `SourceType` selects the reader: `JPEG`, `MJPEG`, `M3U8`, `RTSP`, `LOCAL`, or `EXTERNAL`;
 - `UpdateSource()` returns the stream URL;
 - `ISetupPage` is its settings page; deriving from `CameraSetupPageBase` gives the common settings
-  (name, recording, motion, YOLO, geolocation) for free.
+  (name, recording, motion, YOLO, geolocation) for free;
+- wrap user-visible Ukrainian texts in `L.T(...)` and add them to `Interfaces/Lang/en.txt`.
 
 For sources that are not a URL (a vendor SDK, a rendered page) use `SourceType = EXTERNAL` and also implement
 `IFrameSourceFactory`: it returns an `IFrameSource` that raises a `NewFrame` event with bitmaps. One plugin instance is
