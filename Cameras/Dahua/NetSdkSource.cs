@@ -99,13 +99,13 @@ namespace Dahua
                 if (!Native.PLAY_GetFreePort(out playPort))
                 {
                     playPort = -1;
-                    Error?.Invoke("dhplay: немає вільного порту декодера");
+                    Error?.Invoke(Interfaces.L.T("dhplay: немає вільного порту декодера"));
                     return;
                 }
                 Native.PLAY_SetStreamOpenMode(playPort, 0 /* STREAME_REALTIME */);
                 if (!Native.PLAY_OpenStream(playPort, IntPtr.Zero, 0, 2 * 1024 * 1024))
                 {
-                    Error?.Invoke("dhplay: PLAY_OpenStream не вдався");
+                    Error?.Invoke(Interfaces.L.T("dhplay: PLAY_OpenStream не вдався"));
                     return;
                 }
                 decodeCallback = OnDecoded;
@@ -117,7 +117,7 @@ namespace Dahua
                 realHandle = Native.CLIENT_RealPlayEx(loginId, channel - 1, IntPtr.Zero, playType);
                 if (realHandle == IntPtr.Zero)
                 {
-                    Error?.Invoke(String.Format("Dahua: не вдалося відкрити канал {0} (код {1:X})\nCamera[{2}]",
+                    Error?.Invoke(String.Format(Interfaces.L.T("Dahua: не вдалося відкрити канал {0} (код {1:X})\nCamera[{2}]"),
                                                 channel, Native.CLIENT_GetLastError(), cameraName));
                     return;
                 }
@@ -163,15 +163,15 @@ namespace Dahua
         {
             switch (err)
             {
-                case 1: return "невірний пароль";
-                case 2: return "немає такого користувача";
-                case 3: return "немає відповіді (таймаут)";
-                case 4: return "користувач уже ввійшов";
-                case 5: return "обліковий запис заблоковано";
-                case 6: return "користувач у чорному списку";
-                case 7: return "пристрій зайнятий";
-                case 9: return "забагато підключень";
-                default: return "помилка входу, код " + err;
+                case 1: return Interfaces.L.T("невірний пароль");
+                case 2: return Interfaces.L.T("немає такого користувача");
+                case 3: return Interfaces.L.T("немає відповіді (таймаут)");
+                case 4: return Interfaces.L.T("користувач уже ввійшов");
+                case 5: return Interfaces.L.T("обліковий запис заблоковано");
+                case 6: return Interfaces.L.T("користувач у чорному списку");
+                case 7: return Interfaces.L.T("пристрій зайнятий");
+                case 9: return Interfaces.L.T("забагато підключень");
+                default: return Interfaces.L.T("помилка входу, код ") + err;
             }
         }
 
@@ -264,20 +264,20 @@ namespace Dahua
 
                     string dir = FindSdkDir();
                     if (dir == null)
-                        return "Не знайдено Dahua NetSDK (dhnetsdk.dll, dhplay.dll, x64).\n" +
-                               "Покладіть DLL з SDK у папку програми, у підпапку DahuaSDK " +
-                               "або вкажіть папку у змінній середовища DAHUA_NETSDK_DIR.";
+                        return Interfaces.L.T("Не знайдено Dahua NetSDK (dhnetsdk.dll, dhplay.dll, x64).\n") +
+                               Interfaces.L.T("Покладіть DLL з SDK у папку програми, у підпапку DahuaSDK ") +
+                               Interfaces.L.T("або вкажіть папку у змінній середовища DAHUA_NETSDK_DIR.");
 
                     // dependencies are resolved from the SDK folder
                     foreach (string dll in new[] { "dhplay.dll", "dhnetsdk.dll" })
                         if (Native.LoadLibraryEx(Path.Combine(dir, dll), IntPtr.Zero, 0x00000008 /* LOAD_WITH_ALTERED_SEARCH_PATH */) == IntPtr.Zero)
-                            return String.Format("Не вдалося завантажити {0} (код {1}). Потрібна x64-версія SDK.",
+                            return String.Format(Interfaces.L.T("Не вдалося завантажити {0} (код {1}). Потрібна x64-версія SDK."),
                                                  Path.Combine(dir, dll), Marshal.GetLastWin32Error());
 
                     disconnect = (id, ip, p, user) => Console.WriteLine("Dahua: disconnected " + Marshal.PtrToStringAnsi(ip));
                     reconnect = (id, ip, p, user) => Console.WriteLine("Dahua: reconnected " + Marshal.PtrToStringAnsi(ip));
                     if (!Native.CLIENT_Init(disconnect, IntPtr.Zero))
-                        return "Dahua NetSDK: CLIENT_Init не вдався";
+                        return Interfaces.L.T("Dahua NetSDK: CLIENT_Init не вдався");
                     Native.CLIENT_SetConnectTime(5000, 1);
                     Native.CLIENT_SetAutoReconnect(reconnect, IntPtr.Zero);
 

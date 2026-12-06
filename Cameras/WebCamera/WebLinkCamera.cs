@@ -78,7 +78,7 @@ namespace WebCamera
             // from this camera's own node: this instance is shared by all web cameras
             WebSettings s = WebSettings.Read(camera.Configuration);
             if (String.IsNullOrWhiteSpace(s.Url))
-                throw new ArgumentException("Не вказано посилання на сторінку.\nCamera[" + camera.CameraName + "]");
+                throw new ArgumentException(Interfaces.L.T("Не вказано посилання на сторінку.\nCamera[") + camera.CameraName + "]");
             return new WebFrameSource(s, camera.CameraName);
         }
     }

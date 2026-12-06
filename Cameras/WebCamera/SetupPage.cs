@@ -18,18 +18,18 @@ namespace WebCamera
 
         public SetupPage() : base(WebLinkCamera.TypeName)
         {
-            AddRow("Посилання:", tbUrl);
-            AddHint("Адреса сторінки з відео, як у браузері (http://... або https://...).");
-            AddRow("Логін (HTTP):", tbLogin);
-            AddRow("Пароль (HTTP):", tbPassword);
+            AddRow(Interfaces.L.T("Посилання:"), tbUrl);
+            AddHint(Interfaces.L.T("Адреса сторінки з відео, як у браузері (http://... або https://...)."));
+            AddRow(Interfaces.L.T("Логін (HTTP):"), tbLogin);
+            AddRow(Interfaces.L.T("Пароль (HTTP):"), tbPassword);
             cbResolution.Items.AddRange(new object[] { "640x480", "1024x768", "1280x720", "1920x1080" });
             cbResolution.Text = WebSettings.DefaultResolution;
-            AddRow("Розмір сторінки:", cbResolution, false);
-            AddRow("Кадрів за секунду:", nudFps, false);
-            AddRow("Елемент (CSS):", tbSelector);
-            AddHint("Необов'язково. Наприклад video або #player: у кадр потрапить лише цей елемент сторінки.");
-            AddRow("Оновлювати, хв:", nudReload, false);
-            AddHint("Перезавантажувати сторінку кожні N хвилин (0 - ні), якщо плеєр на сайті зависає.");
+            AddRow(Interfaces.L.T("Розмір сторінки:"), cbResolution, false);
+            AddRow(Interfaces.L.T("Кадрів за секунду:"), nudFps, false);
+            AddRow(Interfaces.L.T("Елемент (CSS):"), tbSelector);
+            AddHint(Interfaces.L.T("Необов'язково. Наприклад video або #player: у кадр потрапить лише цей елемент сторінки."));
+            AddRow(Interfaces.L.T("Оновлювати, хв:"), nudReload, false);
+            AddHint(Interfaces.L.T("Перезавантажувати сторінку кожні N хвилин (0 - ні), якщо плеєр на сайті зависає."));
             AddCommonRows();
         }
 

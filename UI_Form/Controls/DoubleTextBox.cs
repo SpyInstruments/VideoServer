@@ -64,8 +64,8 @@ public class DoubleTextBox : TextBox
         {
             if (result < Minimum || result > Maximum)
             {
-                MessageBox.Show($"Значення має бути між {Minimum} і {Maximum}.",
-                                "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(Interfaces.L.T("Значення має бути між {0} і {1}.", Minimum, Maximum),
+                                Interfaces.L.T("Помилка"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 this.Focus();
             }
         }

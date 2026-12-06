@@ -22,6 +22,8 @@ namespace VideoServer.UserInterface
         public SettingForm()
         {
             InitializeComponent();
+            AddLanguageGroup();
+            Interfaces.L.Apply(this);
             Interfaces.Settings.LoadFromRegistry();
             GetDisks();
 
@@ -40,22 +42,71 @@ namespace VideoServer.UserInterface
             }
         }
 
+        /// <summary>
+        /// Interface language (applied at the next start)
+        /// </summary>
+        void AddLanguageGroup()
+        {
+            var group = new GroupBox
+            {
+                Text = "Мова інтерфейсу",
+                Location = new System.Drawing.Point(gbCamers.Left, gbCamers.Bottom + 10),
+                Size = new System.Drawing.Size(gbCamers.Width, gbCamers.Height),
+            };
+            var label = new Label { Text = "Мова:", AutoSize = true, Location = new System.Drawing.Point(lbDetectionLevel.Left, lbDetectionLevel.Top) };
+            var combo = new ComboBox
+            {
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Location = new System.Drawing.Point(cbDisk.Left, btSetDetectionLevel.Top),
+                Width = 200,
+            };
+            var note = new Label
+            {
+                AutoSize = true,
+                ForeColor = System.Drawing.SystemColors.GrayText,
+                Location = new System.Drawing.Point(combo.Right + 15, lbDetectionLevel.Top),
+            };
+
+            string current = Interfaces.L.Language;
+            foreach (var language in Interfaces.L.Languages)
+            {
+                int i = combo.Items.Add(language.Value);
+                if (language.Key == current)
+                    combo.SelectedIndex = i;
+            }
+            combo.SelectedIndexChanged += (s, e) =>
+            {
+                string code = Interfaces.L.Languages[combo.SelectedIndex].Key;
+                Interfaces.Settings.SaveLanguage(code);
+                // the note in the chosen language, the rest of the form changes after restart
+                note.Text = code == current ? "" : code == Interfaces.L.English
+                    ? "The language will change after the program restarts."
+                    : "Мова зміниться після перезапуску програми.";
+            };
+
+            group.Controls.Add(label);
+            group.Controls.Add(combo);
+            group.Controls.Add(note);
+            Controls.Add(group);
+            ClientSize = new System.Drawing.Size(ClientSize.Width, group.Bottom + (ClientSize.Height - gbCamers.Bottom));
+        }
+
         void GetDisks()
         {
             DriveInfo[] drives = DriveInfo.GetDrives();
             cbDisk.Items.Clear();
             foreach (DriveInfo drive in drives)
             {
-                LogAdd($"Диск: {drive.Name}\n");
-                LogAdd($"Тип: {drive.DriveType}\n");
+                LogAdd(Interfaces.L.T("Диск: {0}", drive.Name) + "\n");
+                LogAdd(Interfaces.L.T("Тип: {0}", drive.DriveType) + "\n");
                 cbDisk.Items.Add( drive.Name );
 
                 if (drive.IsReady)
                 {
-                    LogAdd($"Мітка: {drive.VolumeLabel}\n");
-                    LogAdd($"Файлова система: {drive.DriveFormat}\n");
-                    LogAdd($"Вільно: {drive.AvailableFreeSpace / (1024 * 1024 * 1024)} ГБ\n");
-                    LogAdd($"Загальний розмір: {drive.TotalSize / (1024 * 1024 * 1024)} ГБ\n");
+                    LogAdd(Interfaces.L.T("Мітка: {0}", drive.VolumeLabel) + "\n");
+                    LogAdd(Interfaces.L.T("Файлова система: {0}", drive.DriveFormat) + "\n");
+                    LogAdd(Interfaces.L.T("Вільно: {0} ГБ", drive.AvailableFreeSpace / (1024 * 1024 * 1024)) + "\n");
+                    LogAdd(Interfaces.L.T("Загальний розмір: {0} ГБ", drive.TotalSize / (1024 * 1024 * 1024)) + "\n");
                 }
                 LogAdd("\n");
             }
@@ -169,7 +220,7 @@ namespace VideoServer.UserInterface
             {
                 OpenFileDialog ofd = new OpenFileDialog();
                 ofd.Filter = "XML files (*.xml)|*.xml";
-                ofd.Title = "Додати камери з файлу";
+                ofd.Title = Interfaces.L.T("Додати камери з файлу");
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     OnAddSettingFile?.Invoke(this, ofd.FileName);

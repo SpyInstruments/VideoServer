@@ -12,6 +12,7 @@ namespace VideoServer.UserInterface
         public AlarmForm()
         {
             InitializeComponent();
+            Interfaces.L.Apply(this);
         }
         private void AlarmForm_Load(object sender, EventArgs e)
         {

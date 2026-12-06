@@ -28,6 +28,7 @@ namespace VideoServer
         public MainForm()
         {
             InitializeComponent();
+            Interfaces.L.Apply(this);
             treeView.MouseClick += new MouseEventHandler(MainForm_MouseClick);
             this.WindowState = FormWindowState.Maximized;
 
@@ -73,7 +74,7 @@ namespace VideoServer
             XmlNodeList sourceCameras = source.SelectNodes("/ROOT/Cameras/Camera");
             if (sourceCameras == null || sourceCameras.Count == 0)
             {
-                MessageBox.Show("У файлі немає камер", "Додати камери", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Interfaces.L.T("У файлі немає камер"), Interfaces.L.T("Додати камери"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -112,9 +113,9 @@ namespace VideoServer
             if (conflicts.Count > 0)
             {
                 DialogResult answer = MessageBox.Show(
-                    "Камери з такими назвами вже існують:\n\n" + string.Join("\n", conflicts) +
-                    "\n\nТак - замінити їх\nНі - пропустити\nСкасувати - нічого не додавати",
-                    "Додати камери", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    Interfaces.L.T("Камери з такими назвами вже існують:\n\n") + string.Join("\n", conflicts) +
+                    Interfaces.L.T("\n\nТак - замінити їх\nНі - пропустити\nСкасувати - нічого не додавати"),
+                    Interfaces.L.T("Додати камери"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
                 if (answer == DialogResult.Cancel)
                     return;
@@ -150,8 +151,8 @@ namespace VideoServer
             UpdateTree();
 
             MessageBox.Show(
-                string.Format("Додано: {0}\nЗамінено: {1}\nПропущено: {2}", added, replaced, skipped),
-                "Додати камери", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                string.Format(Interfaces.L.T("Додано: {0}\nЗамінено: {1}\nПропущено: {2}"), added, replaced, skipped),
+                Interfaces.L.T("Додати камери"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         /// <summary>
@@ -239,8 +240,8 @@ namespace VideoServer
         void UpdateTree()
         {
             treeView.Nodes.Clear();
-            TreeNode camerasNode = treeView.Nodes.Add("1", "Камери");
-            TreeNode camerasViewNode = treeView.Nodes.Add("2", "Вікна нагляду");
+            TreeNode camerasNode = treeView.Nodes.Add("1", Interfaces.L.T("Камери"));
+            TreeNode camerasViewNode = treeView.Nodes.Add("2", Interfaces.L.T("Вікна нагляду"));
             int key = 3;
             XmlNode appNode = _setting.SelectSingleNode("/ROOT/Cameras");
             foreach (XmlNode node in appNode.ChildNodes)
@@ -455,7 +456,7 @@ namespace VideoServer
                     XmlNode appNode = _setting.SelectSingleNode("/ROOT/Cameras/Camera[@CameraName=\"" + node["CameraName"].InnerText + "\"]");
                     if (appNode != null)
                     {
-                        MessageBox.Show("Камера с такою назвою існуе");
+                        MessageBox.Show(Interfaces.L.T("Камера з такою назвою вже існує"));
                         return;
                     }
                     appNode = _setting.SelectSingleNode("/ROOT/Cameras");
@@ -664,7 +665,7 @@ namespace VideoServer
                     XmlNode sameName = FindView(newName);
                     if (sameName != null && sameName != oldNode)
                     {
-                        MessageBox.Show("Вікно з такою назвою вже існує");
+                        MessageBox.Show(Interfaces.L.T("Вікно з такою назвою вже існує"));
                         return;
                     }
 

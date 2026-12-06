@@ -15,6 +15,7 @@ namespace VideoServer.UserInterface
         public ViewSettingForm()
         {
             InitializeComponent();
+            Interfaces.L.Apply(this);
         }
 
         private void btNext_Click(object sender, EventArgs e)
@@ -99,19 +100,19 @@ namespace VideoServer.UserInterface
         private void UpdateDialog(bool update)
         {
             if(setting==null)
-                throw new Exception("Не введён документ настроек");
+                throw new Exception(Interfaces.L.T("Не вказано файл налаштувань"));
 
 
             if (update)
             {
                 if(tbName.Text =="")
-                    throw new Exception("Введите имя окна");
+                    throw new Exception(Interfaces.L.T("Введіть назву вікна"));
                 int i = 0;
                 if(!int.TryParse(tbWidth.Text,out i))
-                    throw new Exception("Введите ширину окна");
+                    throw new Exception(Interfaces.L.T("Введіть ширину вікна"));
 
                 if (!int.TryParse(tbHeight.Text,out i))
-                    throw new Exception("Введите высоту окна");
+                    throw new Exception(Interfaces.L.T("Введіть висоту вікна"));
 
 
                 XmlNode nodeView = setting.CreateNode(XmlNodeType.Element, "CamerasView", "");

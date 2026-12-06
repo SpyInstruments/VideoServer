@@ -237,7 +237,7 @@ namespace Interfaces
         public void SetConfiguration(XmlNode node)
         {
             if (iSourceAdaptee == null)
-                throw new Exception("Тип камери не встановлено");
+                throw new Exception(Interfaces.L.T("Тип камери не встановлено"));
 
             if (node.SelectSingleNode("CameraName") != null)
                 name = node.SelectSingleNode("CameraName").InnerText;

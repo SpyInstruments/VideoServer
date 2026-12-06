@@ -11,6 +11,7 @@ namespace VideoServer.UserInterface
         public AddViewForm()
         {
             InitializeComponent();
+            Interfaces.L.Apply(this);
             viewGrid.DragEnter += new DragEventHandler(viewGrid_DragEnter);
             viewGrid.DragDrop += new DragEventHandler(viewGrid_DragDrop);
             VisibleChanged += AddViewForm_VisibleChanged;
@@ -117,7 +118,7 @@ namespace VideoServer.UserInterface
         private void UpdateDialog(bool update)
         {
             if (_setting == null)
-                throw new Exception("Відсутній файл налаштуваннь");
+                throw new Exception(Interfaces.L.T("Відсутній файл налаштувань"));
 
             if (update)
             {

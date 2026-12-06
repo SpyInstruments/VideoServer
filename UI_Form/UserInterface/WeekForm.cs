@@ -13,6 +13,7 @@ namespace VideoServer.UserInterface
         public WeekForm()
         {
             InitializeComponent();
+            Interfaces.L.Apply(this);
         }
     }
 }

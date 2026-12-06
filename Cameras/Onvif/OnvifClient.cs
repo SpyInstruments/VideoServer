@@ -79,12 +79,12 @@ namespace Onvif
         {
             address = (address ?? "").Trim();
             if (address.Length == 0)
-                throw new OnvifException("Не вказано адресу камери");
+                throw new OnvifException(Interfaces.L.T("Не вказано адресу камери"));
             if (!address.Contains("://"))
                 address = "http://" + address.TrimEnd('/') + "/onvif/device_service";
             if (!Uri.TryCreate(address, UriKind.Absolute, out Uri uri) ||
                 (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
-                throw new OnvifException("Невірна адреса: " + address);
+                throw new OnvifException(Interfaces.L.T("Невірна адреса: ") + address);
             return uri;
         }
 
@@ -214,7 +214,7 @@ namespace Onvif
             }
 
             if (result.Count == 0)
-                throw new OnvifException("Камера не повернула жодного медіапрофілю");
+                throw new OnvifException(Interfaces.L.T("Камера не повернула жодного медіапрофілю"));
             return result;
         }
 
@@ -240,7 +240,7 @@ namespace Onvif
 
         #region SOAP
 
-        const string AuthError = "Невірний логін або пароль";
+        static string AuthError => Interfaces.L.T("Невірний логін або пароль");
 
         XmlDocument Call(string url, string body, bool authenticate)
         {
@@ -292,11 +292,11 @@ namespace Onvif
             }
             catch (WebException ex)
             {
-                throw new OnvifException(String.Format("Немає відповіді від {0}: {1}", url, ex.Message), ex);
+                throw new OnvifException(String.Format(Interfaces.L.T("Немає відповіді від {0}: {1}"), url, ex.Message), ex);
             }
             catch (XmlException ex)
             {
-                throw new OnvifException("Незрозуміла відповідь від " + url + ": " + ex.Message, ex);
+                throw new OnvifException(Interfaces.L.T("Незрозуміла відповідь від ") + url + ": " + ex.Message, ex);
             }
         }
 

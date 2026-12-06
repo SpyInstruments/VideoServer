@@ -10,31 +10,31 @@ namespace Onvif
 {
     public class SetupPage : CameraSetupPageBase
     {
-        readonly Button btFind = new Button { Text = "Знайти камери", AutoSize = true };
+        readonly Button btFind = new Button { Text = Interfaces.L.T("Знайти камери"), AutoSize = true };
         readonly ComboBox cbFound = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 250 };
         readonly TextBox tbAddress = new TextBox();
         readonly TextBox tbLogin = new TextBox { Text = "admin" };
         readonly TextBox tbPassword = new TextBox { UseSystemPasswordChar = true };
-        readonly Button btConnect = new Button { Text = "Підключитися", AutoSize = true };
+        readonly Button btConnect = new Button { Text = Interfaces.L.T("Підключитися"), AutoSize = true };
         readonly ComboBox cbProfile = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         readonly ComboBox cbMode = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 160 };
-        readonly CheckBox cbxReplaceHost = new CheckBox { Text = "Підставляти IP з адреси (камера за NAT)", AutoSize = true };
+        readonly CheckBox cbxReplaceHost = new CheckBox { Text = Interfaces.L.T("Підставляти IP з адреси (камера за NAT)"), AutoSize = true };
         readonly Label lbStatus;
         readonly Label lbUrl;
 
         public SetupPage() : base(OnvifCamera.TypeName)
         {
-            AddRow("Пошук у мережі:", Inline(btFind, cbFound), false);
-            AddRow("Адреса камери:", tbAddress);
-            AddHint("IP, IP:порт або адреса сервісу (http://IP/onvif/device_service).");
-            AddRow("Логін:", tbLogin);
-            AddRow("Пароль:", tbPassword);
+            AddRow(Interfaces.L.T("Пошук у мережі:"), Inline(btFind, cbFound), false);
+            AddRow(Interfaces.L.T("Адреса камери:"), tbAddress);
+            AddHint(Interfaces.L.T("IP, IP:порт або адреса сервісу (http://IP/onvif/device_service)."));
+            AddRow(Interfaces.L.T("Логін:"), tbLogin);
+            AddRow(Interfaces.L.T("Пароль:"), tbPassword);
             AddRow("", btConnect, false);
-            lbStatus = AddHint("Натисніть «Підключитися», щоб отримати профілі камери.");
-            AddRow("Профіль:", cbProfile);
+            lbStatus = AddHint(Interfaces.L.T("Натисніть «Підключитися», щоб отримати профілі камери."));
+            AddRow(Interfaces.L.T("Профіль:"), cbProfile);
             cbMode.Items.AddRange(new object[] { OnvifMode.RTSP, OnvifMode.Snapshot });
             cbMode.SelectedIndex = 0;
-            AddRow("Підключення:", cbMode, false);
+            AddRow(Interfaces.L.T("Підключення:"), cbMode, false);
             AddRow("", cbxReplaceHost, false);
             lbUrl = AddHint("");
             AddCommonRows();
@@ -65,10 +65,10 @@ namespace Onvif
                 lbUrl.Text = "";
             else if (url.Length == 0)
                 lbUrl.Text = Mode == OnvifMode.Snapshot
-                    ? "Камера не дала адресу знімка для цього профілю."
-                    : "Камера не дала RTSP-адресу для цього профілю.";
+                    ? Interfaces.L.T("Камера не дала адресу знімка для цього профілю.")
+                    : Interfaces.L.T("Камера не дала RTSP-адресу для цього профілю.");
             else if (!cbxReplaceHost.Checked && HostDiffers(url))
-                lbUrl.Text = url + "\nIP у цій адресі інший, ніж у камери. Якщо відео не з'явиться, увімкніть «Підставляти IP».";
+                lbUrl.Text = url + Interfaces.L.T("\nIP у цій адресі інший, ніж у камери. Якщо відео не з'явиться, увімкніть «Підставляти IP».");
             else
                 lbUrl.Text = url;
         }
@@ -89,15 +89,15 @@ namespace Onvif
         async Task FindAsync()
         {
             btFind.Enabled = false;
-            lbStatus.Text = "Пошук камер у локальній мережі...";
+            lbStatus.Text = Interfaces.L.T("Пошук камер у локальній мережі...");
             try
             {
                 List<DiscoveredDevice> devices = await Task.Run(() => OnvifDiscovery.Probe());
                 cbFound.Items.Clear();
                 cbFound.Items.AddRange(devices.Cast<object>().ToArray());
                 lbStatus.Text = devices.Count == 0
-                    ? "Камер не знайдено. Перевірте, що ONVIF увімкнено в камері, або введіть адресу вручну."
-                    : String.Format("Знайдено: {0}. Виберіть камеру у списку.", devices.Count);
+                    ? Interfaces.L.T("Камер не знайдено. Перевірте, що ONVIF увімкнено в камері, або введіть адресу вручну.")
+                    : String.Format(Interfaces.L.T("Знайдено: {0}. Виберіть камеру у списку."), devices.Count);
                 if (devices.Count > 0)
                 {
                     cbFound.DroppedDown = devices.Count > 1;
@@ -107,7 +107,7 @@ namespace Onvif
             }
             catch (Exception ex)
             {
-                lbStatus.Text = "Помилка пошуку: " + ex.Message;
+                lbStatus.Text = Interfaces.L.T("Помилка пошуку: ") + ex.Message;
             }
             finally
             {
@@ -119,7 +119,7 @@ namespace Onvif
         {
             string address = tbAddress.Text, login = tbLogin.Text, password = tbPassword.Text;
             btConnect.Enabled = false;
-            lbStatus.Text = "Підключення...";
+            lbStatus.Text = Interfaces.L.T("Підключення...");
             try
             {
                 var result = await Task.Run(() =>
@@ -137,7 +137,7 @@ namespace Onvif
                 int index = result.Item2.FindIndex(p => p.Token == selectedToken);
                 cbProfile.SelectedIndex = index >= 0 ? index : 0;
 
-                lbStatus.Text = String.Format("{0}. Профілів: {1}.", result.Item1, result.Item2.Count);
+                lbStatus.Text = String.Format(Interfaces.L.T("{0}. Профілів: {1}."), result.Item1, result.Item2.Count);
                 if (String.IsNullOrWhiteSpace(tbName.Text))
                     tbName.Text = String.IsNullOrEmpty(result.Item1.Model) ? OnvifClient.DeviceServiceUri(address).Host : result.Item1.Model;
             }
@@ -147,7 +147,7 @@ namespace Onvif
             }
             catch (Exception ex)
             {
-                lbStatus.Text = "Помилка: " + ex.Message;
+                lbStatus.Text = Interfaces.L.T("Помилка: ") + ex.Message;
             }
             finally
             {
@@ -199,7 +199,7 @@ namespace Onvif
                 });
                 cbProfile.SelectedIndex = 0;
             }
-            lbStatus.Text = "Натисніть «Підключитися», щоб оновити профілі камери.";
+            lbStatus.Text = Interfaces.L.T("Натисніть «Підключитися», щоб оновити профілі камери.");
             UpdateUrl();
         }
 

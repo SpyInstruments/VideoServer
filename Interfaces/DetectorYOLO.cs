@@ -87,7 +87,7 @@ namespace Interfaces
                 // report a missing/broken model once, not for every frame of every camera
                 if (Interlocked.Exchange(ref modelErrorShown, 1) == 0)
                     ThreadPool.QueueUserWorkItem(_ => System.Windows.Forms.MessageBox.Show(
-                        "Не вдалося завантажити модель YOLO.\n\n" + ex.Message, "YOLO",
+                        Interfaces.L.T("Не вдалося завантажити модель YOLO.\n\n") + ex.Message, "YOLO",
                         System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Warning));
                 throw;
             }

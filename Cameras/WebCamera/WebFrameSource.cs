@@ -160,7 +160,7 @@ namespace WebCamera
                 }
                 catch (WebView2RuntimeNotFoundException)
                 {
-                    owner.RaiseError("Не встановлено Microsoft Edge WebView2 Runtime.");
+                    owner.RaiseError(Interfaces.L.T("Не встановлено Microsoft Edge WebView2 Runtime."));
                     Close();
                     return;
                 }
@@ -196,13 +196,13 @@ namespace WebCamera
                 {
                     if (!args.IsSuccess && !owner.stopped)
                     {
-                        owner.RaiseError(String.Format("Не вдалося відкрити сторінку ({0}).", args.WebErrorStatus));
+                        owner.RaiseError(String.Format(Interfaces.L.T("Не вдалося відкрити сторінку ({0})."), args.WebErrorStatus));
                         RetryLater();
                     }
                 };
                 core.ProcessFailed += (o, args) =>
                 {
-                    owner.RaiseError("Процес браузера завершився: " + args.ProcessFailedKind);
+                    owner.RaiseError(Interfaces.L.T("Процес браузера завершився: ") + args.ProcessFailedKind);
                     RetryLater();
                 };
 
@@ -212,7 +212,7 @@ namespace WebCamera
                 }
                 catch (ArgumentException)
                 {
-                    owner.RaiseError("Невірне посилання: " + s.Url);
+                    owner.RaiseError(Interfaces.L.T("Невірне посилання: ") + s.Url);
                     Close();
                     return;
                 }

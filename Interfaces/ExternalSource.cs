@@ -36,7 +36,7 @@ namespace Interfaces
 
             if (created == null)
             {
-                ShowError(String.Format("Цей спосіб підключення недоступний у цій збірці.\nCamera[{0}]",
+                ShowError(String.Format(Interfaces.L.T("Цей спосіб підключення недоступний у цій збірці.\nCamera[{0}]"),
                                         cameraAdapter.CameraName));
                 return;
             }

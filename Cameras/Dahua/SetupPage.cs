@@ -20,15 +20,15 @@ namespace Dahua
 
         public SetupPage() : base(DahuaCamera.TypeName)
         {
-            AddRow("IP-адреса:", tbHost);
-            AddRow("Логін:", tbLogin);
-            AddRow("Пароль:", tbPassword);
+            AddRow(Interfaces.L.T("IP-адреса:"), tbHost);
+            AddRow(Interfaces.L.T("Логін:"), tbLogin);
+            AddRow(Interfaces.L.T("Пароль:"), tbPassword);
             cbMode.Items.AddRange(DahuaCamera.AvailableModes.Cast<object>().ToArray());
-            AddRow("Підключення:", cbMode, false);
-            AddRow("Порт (0 - типовий):", nudPort, false);
-            AddRow("Канал:", nudChannel, false);
-            cbStream.Items.AddRange(new object[] { "Основний (main)", "Додатковий (sub)" });
-            AddRow("Потік:", cbStream, false);
+            AddRow(Interfaces.L.T("Підключення:"), cbMode, false);
+            AddRow(Interfaces.L.T("Порт (0 - типовий):"), nudPort, false);
+            AddRow(Interfaces.L.T("Канал:"), nudChannel, false);
+            cbStream.Items.AddRange(new object[] { Interfaces.L.T("Основний (main)"), Interfaces.L.T("Додатковий (sub)") });
+            AddRow(Interfaces.L.T("Потік:"), cbStream, false);
             lbUrl = AddHint("");
             lbHint = AddHint("");
             AddCommonRows();
@@ -49,18 +49,18 @@ namespace Dahua
             switch (Mode)
             {
                 case DahuaMode.RTSP:
-                    lbHint.Text = "RTSP через VLC (TCP). Підходить для більшості камер і реєстраторів Dahua.";
+                    lbHint.Text = Interfaces.L.T("RTSP через VLC (TCP). Підходить для більшості камер і реєстраторів Dahua.");
                     break;
                 case DahuaMode.MJPEG:
-                    lbHint.Text = "У камері для вибраного потоку має бути кодування MJPEG (зазвичай додатковий потік).";
+                    lbHint.Text = Interfaces.L.T("У камері для вибраного потоку має бути кодування MJPEG (зазвичай додатковий потік).");
                     break;
                 case DahuaMode.Snapshot:
-                    lbHint.Text = "Кадр за кадром через snapshot.cgi: працює майже завжди, але повільно.";
+                    lbHint.Text = Interfaces.L.T("Кадр за кадром через snapshot.cgi: працює майже завжди, але повільно.");
                     break;
                 case DahuaMode.NetSDK:
-                    lbHint.Text = "Протокол Dahua (порт 37777), як у веб-плагіні. Лише Debug-збірка. " +
-                                  "Потрібні DLL з Dahua NetSDK (dhnetsdk.dll, dhplay.dll тощо) у папці програми, " +
-                                  "у підпапці DahuaSDK або в папці зі змінної DAHUA_NETSDK_DIR.";
+                    lbHint.Text = Interfaces.L.T("Протокол Dahua (порт 37777), як у веб-плагіні. Лише Debug-збірка. ") +
+                                  Interfaces.L.T("Потрібні DLL з Dahua NetSDK (dhnetsdk.dll, dhplay.dll тощо) у папці програми, ") +
+                                  Interfaces.L.T("у підпапці DahuaSDK або в папці зі змінної DAHUA_NETSDK_DIR.");
                     break;
             }
         }

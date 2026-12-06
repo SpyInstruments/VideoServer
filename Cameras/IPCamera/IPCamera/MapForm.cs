@@ -39,7 +39,7 @@ namespace IPCamera
             this.latitude = latitude;
             this.longitude = longitude;
 
-            Text = string.IsNullOrWhiteSpace(cameraName) ? "Мапа" : "Мапа - " + cameraName;
+            Text = string.IsNullOrWhiteSpace(cameraName) ? Interfaces.L.T("Мапа") : Interfaces.L.T("Мапа - ") + cameraName;
             StartPosition = FormStartPosition.CenterParent;
             Size = new Size(1000, 750);
             MinimumSize = new Size(500, 400);
@@ -56,8 +56,8 @@ namespace IPCamera
                 AutoSize = false
             };
 
-            btCancel = new Button { Text = "Скасувати", Dock = DockStyle.Right, Width = 110, DialogResult = DialogResult.Cancel };
-            btOk = new Button { Text = "Вибрати", Dock = DockStyle.Right, Width = 110 };
+            btCancel = new Button { Text = Interfaces.L.T("Скасувати"), Dock = DockStyle.Right, Width = 110, DialogResult = DialogResult.Cancel };
+            btOk = new Button { Text = Interfaces.L.T("Вибрати"), Dock = DockStyle.Right, Width = 110 };
             btOk.Click += (s, e) => { DialogResult = DialogResult.OK; Close(); };
 
             bottom.Controls.Add(lbCoordinates);
@@ -99,9 +99,9 @@ namespace IPCamera
             catch (Exception ex)
             {
                 MessageBox.Show(this,
-                    "Не вдалося відкрити мапу.\n" +
-                    "Перевірте, що встановлено Microsoft Edge WebView2 Runtime.\n\n" + ex.Message,
-                    "Мапа", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Interfaces.L.T("Не вдалося відкрити мапу.\n") +
+                    Interfaces.L.T("Перевірте, що встановлено Microsoft Edge WebView2 Runtime.\n\n") + ex.Message,
+                    Interfaces.L.T("Мапа"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Close();
             }
         }
@@ -130,12 +130,12 @@ namespace IPCamera
             if (latitude.HasValue && longitude.HasValue)
             {
                 lbCoordinates.Text = string.Format(CultureInfo.InvariantCulture,
-                    "Широта: {0:0.######}    Довгота: {1:0.######}", latitude.Value, longitude.Value);
+                    Interfaces.L.T("Широта: {0:0.######}    Довгота: {1:0.######}"), latitude.Value, longitude.Value);
                 btOk.Enabled = true;
             }
             else
             {
-                lbCoordinates.Text = "Клацніть на мапі, щоб вказати розташування камери";
+                lbCoordinates.Text = Interfaces.L.T("Клацніть на мапі, щоб вказати розташування камери");
                 btOk.Enabled = false;
             }
         }

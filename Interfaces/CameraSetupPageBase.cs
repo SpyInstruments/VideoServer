@@ -21,11 +21,11 @@ namespace Interfaces
 
         protected readonly TextBox tbName = new TextBox();
         readonly RichTextBox rtbDescription = new RichTextBox { Height = 44 };
-        readonly CheckBox cbxSave = new CheckBox { Text = "Зберігати потік у файл", AutoSize = true };
-        readonly CheckBox cbxSaveMoving = new CheckBox { Text = "Зберігати тільки рух", AutoSize = true, Enabled = false };
+        readonly CheckBox cbxSave = new CheckBox { Text = Interfaces.L.T("Зберігати потік у файл"), AutoSize = true };
+        readonly CheckBox cbxSaveMoving = new CheckBox { Text = Interfaces.L.T("Зберігати тільки рух"), AutoSize = true, Enabled = false };
         readonly TextBox tbPath = new TextBox { Enabled = false };
         readonly Button btSelectPath = new Button { Text = "...", Width = 32, Enabled = false };
-        readonly CheckBox cbxUseYOLO = new CheckBox { Text = "Розпізнавати об'єкти (YOLO)", AutoSize = true, Enabled = false };
+        readonly CheckBox cbxUseYOLO = new CheckBox { Text = Interfaces.L.T("Розпізнавати об'єкти (YOLO)"), AutoSize = true, Enabled = false };
         readonly CheckedListBox clbxObjectsYOLO = new CheckedListBox { Height = 64, Enabled = false, CheckOnClick = true };
         readonly TextBox tbLatitude = new TextBox { Width = 90 };
         readonly TextBox tbLongitude = new TextBox { Width = 90 };
@@ -54,7 +54,7 @@ namespace Interfaces
             Grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             Controls.Add(Grid);
 
-            AddRow("Назва:", tbName);
+            AddRow(Interfaces.L.T("Назва:"), tbName);
         }
 
         #region Layout helpers
@@ -135,19 +135,19 @@ namespace Interfaces
         /// </summary>
         protected void AddCommonRows()
         {
-            AddRow("Опис:", rtbDescription);
+            AddRow(Interfaces.L.T("Опис:"), rtbDescription);
 
             AddRow("", cbxSave, false);
             tbPath.Width = 230;
-            AddRow("Папка:", Inline(tbPath, btSelectPath), false);
+            AddRow(Interfaces.L.T("Папка:"), Inline(tbPath, btSelectPath), false);
             AddRow("", cbxSaveMoving, false);
             AddRow("", cbxUseYOLO, false);
             clbxObjectsYOLO.Items.AddRange(YoloObjects);
             clbxObjectsYOLO.Width = 140;
-            AddRow("Об'єкти:", clbxObjectsYOLO, false);
+            AddRow(Interfaces.L.T("Об'єкти:"), clbxObjectsYOLO, false);
             clbxObjectsYOLO.ItemCheck += (s, e) => BeginInvokeIfCreated(OnStateChanged);
 
-            AddRow("Широта / довгота:", Inline(tbLatitude, tbLongitude), false);
+            AddRow(Interfaces.L.T("Широта / довгота:"), Inline(tbLatitude, tbLongitude), false);
 
             btSelectPath.Click += (s, e) =>
             {

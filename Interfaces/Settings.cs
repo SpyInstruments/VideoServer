@@ -78,6 +78,30 @@ namespace Interfaces
             }
         }
 
+        /// <summary>
+        /// Interface language code (L.Languages), from the registry; if not chosen yet - by the Windows language
+        /// </summary>
+        public static string LoadLanguage()
+        {
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(RegistryKeyPath))
+            {
+                string code = key?.GetValue("Language") as string;
+                if (!String.IsNullOrEmpty(code))
+                    return code;
+            }
+
+            string windows = System.Globalization.CultureInfo.InstalledUICulture.TwoLetterISOLanguageName;
+            return windows == "uk" || windows == "ru" ? L.Ukrainian : L.English;
+        }
+
+        public static void SaveLanguage(string code)
+        {
+            using (RegistryKey key = Registry.CurrentUser.CreateSubKey(RegistryKeyPath))
+            {
+                key.SetValue("Language", code ?? L.Ukrainian, RegistryValueKind.String);
+            }
+        }
+
     }
 
 }

@@ -78,7 +78,7 @@ namespace VideoServer.Controls
                 }
                 else
                 {
-                    g.DrawString("Підключення ...", drawFont, drawBrush, new PointF(5, 5));
+                    g.DrawString(Interfaces.L.T("Підключення ..."), drawFont, drawBrush, new PointF(5, 5));
                 }
             }
 

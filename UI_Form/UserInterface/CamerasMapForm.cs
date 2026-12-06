@@ -37,7 +37,7 @@ namespace VideoServer.UserInterface
         {
             cameras = ReadCameras(setting);
 
-            Text = "Мапа камер";
+            Text = Interfaces.L.T("Мапа камер");
             StartPosition = FormStartPosition.Manual;
             Size = new Size(900, 700);
             MinimumSize = new Size(400, 300);
@@ -50,7 +50,7 @@ namespace VideoServer.UserInterface
                 Height = 28,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Padding = new Padding(8, 0, 0, 0),
-                Text = "Перетягніть камеру з мапи в квадрат вікна нагляду"
+                Text = Interfaces.L.T("Перетягніть камеру з мапи в квадрат вікна нагляду")
             };
 
             Controls.Add(webView);
@@ -106,9 +106,9 @@ namespace VideoServer.UserInterface
             catch (Exception ex)
             {
                 MessageBox.Show(this,
-                    "Не вдалося відкрити мапу.\n" +
-                    "Перевірте, що встановлено Microsoft Edge WebView2 Runtime.\n\n" + ex.Message,
-                    "Мапа", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Interfaces.L.T("Не вдалося відкрити мапу.\n") +
+                    Interfaces.L.T("Перевірте, що встановлено Microsoft Edge WebView2 Runtime.\n\n") + ex.Message,
+                    Interfaces.L.T("Мапа"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Close();
             }
         }
@@ -222,7 +222,7 @@ namespace VideoServer.UserInterface
     box.onAdd = function () {
       var div = L.DomUtil.create('div', 'nocoords');
       var title = document.createElement('b');
-      title.textContent = 'Без координат';
+      title.textContent = " + JsString(Interfaces.L.T("Без координат")) + @";
       div.appendChild(title);
       noCoords.forEach(function (c) { div.appendChild(camElement(c.name)); });
       L.DomEvent.disableClickPropagation(div);

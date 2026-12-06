@@ -1,0 +1,219 @@
+# English user interface. "Ukrainian text = translation", \n - line break.
+# The Ukrainian text must match the one in the code exactly (spaces around it are ignored).
+
+# Main window
+Система відео нагляду = Video Surveillance System
+Камера = Camera
+Камери = Cameras
+Додати = Add
+Видалити = Delete
+Редагувати = Edit
+Вікно = Window
+Вікна нагляду = Surveillance windows
+Показати = Show
+Налаштування = Settings
+Екран = Screen
+На повний екран = Full screen
+Розсунути = Spread out
+Допомога = Help
+Про програму = About
+Закрити = Close
+У файлі немає камер = There are no cameras in the file
+Додати камери = Add cameras
+Камери з такими назвами вже існують: = Cameras with these names already exist:
+Так - замінити їх\nНі - пропустити\nСкасувати - нічого не додавати = Yes - replace them\nNo - skip them\nCancel - add nothing
+Додано: {0}\nЗамінено: {1}\nПропущено: {2} = Added: {0}\nReplaced: {1}\nSkipped: {2}
+Камера з такою назвою вже існує = A camera with this name already exists
+Вікно з такою назвою вже існує = A window with this name already exists
+Підключення ... = Connecting ...
+Значення має бути між {0} і {1}. = The value must be between {0} and {1}.
+Помилка = Error
+
+# Add camera
+Додати камеру = Add camera
+Тип камери = Camera type
+Введіть назву камери = Enter the camera name
+Відключити = Disconnect
+Перевірити = Test
+Тип камери не встановлено = Camera type is not set
+
+# Surveillance window
+Створити відео вікно = Create video window
+Назва = Name
+Опис = Description
+Ширина = Width
+Висота = Height
+Рядки = Rows
+Стовпці = Columns
+Далі = Next
+Назад = Back
+Вихід = Exit
+Зберегти = Save
+Встановити графік роботи = Set the schedule
+Позначити камери = Select cameras
+Не вказано файл налаштувань = The settings file is not specified
+Відсутній файл налаштувань = The settings file is missing
+Введіть назву вікна = Enter the window name
+Введіть ширину вікна = Enter the window width
+Введіть висоту вікна = Enter the window height
+Тиждень = Week
+Понеділок = Monday
+Вівторок = Tuesday
+Середа = Wednesday
+Четвер = Thursday
+П'ятниця = Friday
+Субота = Saturday
+Неділя = Sunday
+
+# Settings
+Детектор руху = Motion detector
+Встановити = Set
+Рівень детектування = Detection level
+Шлях до теки = Folder path
+Зберігати файли в одному місці = Save files in one place
+Файл з камерами = Cameras file
+Завантажити = Load
+Додати камери з файлу = Add cameras from a file
+Диск: {0} = Drive: {0}
+Тип: {0} = Type: {0}
+Мітка: {0} = Label: {0}
+Файлова система: {0} = File system: {0}
+Вільно: {0} ГБ = Free: {0} GB
+Загальний розмір: {0} ГБ = Total size: {0} GB
+Мова інтерфейсу = Interface language
+Мова: = Language:
+Мова зміниться після перезапуску програми. = The language will change after the program restarts.
+
+# Disk space warning
+Простір до попередження = Space before warning
+Диск = Drive
+Вільно = Free
+Всього на диску = Total on drive
+менше ніж: = less than:
+Попередити коли залишиться = Warn when there is
+Адреси попередження = Warning addresses
+Прийняти = Accept
+
+# Maps
+Мапа = Map
+Мапа - = Map -
+Мапа камер = Cameras map
+Скасувати = Cancel
+Вибрати = Select
+Не вдалося відкрити мапу. = Could not open the map.
+Перевірте, що встановлено Microsoft Edge WebView2 Runtime. = Make sure Microsoft Edge WebView2 Runtime is installed.
+Широта: {0:0.######}    Довгота: {1:0.######} = Latitude: {0:0.######}    Longitude: {1:0.######}
+Клацніть на мапі, щоб вказати розташування камери = Click on the map to set the camera location
+Перетягніть камеру з мапи в квадрат вікна нагляду = Drag a camera from the map into a cell of the surveillance window
+Без координат = No coordinates
+
+# Camera setup pages (common)
+Назва камери = Camera name
+Назва камери: = Camera name:
+Назва: = Name:
+Опис: = Description:
+Тип відеопотоку = Video stream type
+Шлях збереження даних: = Data storage path:
+Місце збереження даних: = Data storage location:
+Зберігати тільки рух = Save motion only
+Зберігати лише рух = Save motion only
+Зберігати потік у файл = Save stream to file
+Розмір = Size
+Період = Period
+Профіль = Profile
+Якість = Quality
+Детектування = Detection
+Геолокація: = Geolocation:
+Широта: = Latitude:
+Довгота: = Longitude:
+Широта / довгота: = Latitude / longitude:
+Локальна камера = Local camera
+Папка: = Folder:
+Об'єкти: = Objects:
+Розпізнавати об'єкти (YOLO) = Detect objects (YOLO)
+Не вдалося завантажити модель YOLO. = Could not load the YOLO model.
+Цей спосіб підключення недоступний у цій збірці.\nCamera[{0}] = This connection mode is not available in this build.\nCamera[{0}]
+IP-адреса: = IP address:
+Логін: = Login:
+Пароль: = Password:
+Підключення: = Connection:
+Порт (0 - типовий): = Port (0 - default):
+Канал: = Channel:
+Потік: = Stream:
+Основний (main) = Main
+Додатковий (sub) = Sub
+Третій = Third
+
+# Dahua
+RTSP через VLC (TCP). Підходить для більшості камер і реєстраторів Dahua. = RTSP via VLC (TCP). Suits most Dahua cameras and recorders.
+У камері для вибраного потоку має бути кодування MJPEG (зазвичай додатковий потік). = The selected stream must be encoded as MJPEG in the camera (usually the sub stream).
+Кадр за кадром через snapshot.cgi: працює майже завжди, але повільно. = Frame by frame via snapshot.cgi: works almost always, but slowly.
+Протокол Dahua (порт 37777), як у веб-плагіні. Лише Debug-збірка. = Dahua protocol (port 37777), as in the web plugin. Debug build only.
+Потрібні DLL з Dahua NetSDK (dhnetsdk.dll, dhplay.dll тощо) у папці програми, = Requires the Dahua NetSDK DLLs (dhnetsdk.dll, dhplay.dll etc.) in the program folder,
+у підпапці DahuaSDK або в папці зі змінної DAHUA_NETSDK_DIR. = in the DahuaSDK subfolder or in the folder from the DAHUA_NETSDK_DIR variable.
+dhplay: немає вільного порту декодера = dhplay: no free decoder port
+dhplay: PLAY_OpenStream не вдався = dhplay: PLAY_OpenStream failed
+Dahua: не вдалося відкрити канал {0} (код {1:X})\nCamera[{2}] = Dahua: could not open channel {0} (code {1:X})\nCamera[{2}]
+невірний пароль = wrong password
+немає такого користувача = no such user
+немає відповіді (таймаут) = no response (timeout)
+користувач уже ввійшов = user is already logged in
+обліковий запис заблоковано = account is locked
+користувач у чорному списку = user is blacklisted
+пристрій зайнятий = device is busy
+забагато підключень = too many connections
+помилка входу, код = login error, code
+Не знайдено Dahua NetSDK (dhnetsdk.dll, dhplay.dll, x64). = Dahua NetSDK not found (dhnetsdk.dll, dhplay.dll, x64).
+Покладіть DLL з SDK у папку програми, у підпапку DahuaSDK = Put the SDK DLLs into the program folder, into the DahuaSDK subfolder
+або вкажіть папку у змінній середовища DAHUA_NETSDK_DIR. = or set the folder in the DAHUA_NETSDK_DIR environment variable.
+Не вдалося завантажити {0} (код {1}). Потрібна x64-версія SDK. = Could not load {0} (code {1}). The x64 version of the SDK is required.
+Dahua NetSDK: CLIENT_Init не вдався = Dahua NetSDK: CLIENT_Init failed
+
+# Hikvision
+RTSP через VLC (TCP). Підходить для камер і реєстраторів Hikvision (на реєстраторі канал - це номер камери). = RTSP via VLC (TCP). Suits Hikvision cameras and recorders (on a recorder, channel is the camera number).
+MJPEG через ISAPI. Для вибраного потоку в камері має бути кодування MJPEG (зазвичай додатковий потік). = MJPEG via ISAPI. The selected stream must be encoded as MJPEG in the camera (usually the sub stream).
+Кадр за кадром через ISAPI: працює майже завжди, але повільно. = Frame by frame via ISAPI: works almost always, but slowly.
+
+# ONVIF
+Знайти камери = Find cameras
+Підключитися = Connect
+Підставляти IP з адреси (камера за NAT) = Use the IP from the address (camera behind NAT)
+Пошук у мережі: = Network search:
+Адреса камери: = Camera address:
+IP, IP:порт або адреса сервісу (http://IP/onvif/device_service). = IP, IP:port or service address (http://IP/onvif/device_service).
+Натисніть «Підключитися», щоб отримати профілі камери. = Press "Connect" to get the camera profiles.
+Натисніть «Підключитися», щоб оновити профілі камери. = Press "Connect" to refresh the camera profiles.
+Профіль: = Profile:
+Камера не дала адресу знімка для цього профілю. = The camera gave no snapshot address for this profile.
+Камера не дала RTSP-адресу для цього профілю. = The camera gave no RTSP address for this profile.
+IP у цій адресі інший, ніж у камери. Якщо відео не з'явиться, увімкніть «Підставляти IP». = The IP in this address differs from the camera's. If there is no video, turn on "Use the IP".
+Пошук камер у локальній мережі... = Searching for cameras in the local network...
+Камер не знайдено. Перевірте, що ONVIF увімкнено в камері, або введіть адресу вручну. = No cameras found. Check that ONVIF is enabled in the camera, or enter the address manually.
+Знайдено: {0}. Виберіть камеру у списку. = Found: {0}. Select a camera in the list.
+Помилка пошуку: = Search error:
+Підключення... = Connecting...
+{0}. Профілів: {1}. = {0}. Profiles: {1}.
+Помилка: = Error:
+Не вказано адресу камери = The camera address is not specified
+Невірна адреса: = Invalid address:
+Камера не повернула жодного медіапрофілю = The camera returned no media profiles
+Невірний логін або пароль = Wrong login or password
+Немає відповіді від {0}: {1} = No response from {0}: {1}
+Незрозуміла відповідь від = Unrecognized response from
+
+# Web camera
+Посилання: = Link:
+Адреса сторінки з відео, як у браузері (http://... або https://...). = Address of the page with the video, as in a browser (http://... or https://...).
+Логін (HTTP): = Login (HTTP):
+Пароль (HTTP): = Password (HTTP):
+Розмір сторінки: = Page size:
+Кадрів за секунду: = Frames per second:
+Елемент (CSS): = Element (CSS):
+Необов'язково. Наприклад video або #player: у кадр потрапить лише цей елемент сторінки. = Optional. For example video or #player: only this page element goes into the frame.
+Оновлювати, хв: = Reload, min:
+Перезавантажувати сторінку кожні N хвилин (0 - ні), якщо плеєр на сайті зависає. = Reload the page every N minutes (0 - never) if the site's player freezes.
+Не встановлено Microsoft Edge WebView2 Runtime. = Microsoft Edge WebView2 Runtime is not installed.
+Не вдалося відкрити сторінку ({0}). = Could not open the page ({0}).
+Процес браузера завершився: = The browser process ended:
+Невірне посилання: = Invalid link:
+Не вказано посилання на сторінку.\nCamera[ = The page link is not specified.\nCamera[

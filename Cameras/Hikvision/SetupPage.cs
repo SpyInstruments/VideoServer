@@ -20,15 +20,15 @@ namespace Hikvision
 
         public SetupPage() : base(HikvisionCamera.TypeName)
         {
-            AddRow("IP-адреса:", tbHost);
-            AddRow("Логін:", tbLogin);
-            AddRow("Пароль:", tbPassword);
+            AddRow(Interfaces.L.T("IP-адреса:"), tbHost);
+            AddRow(Interfaces.L.T("Логін:"), tbLogin);
+            AddRow(Interfaces.L.T("Пароль:"), tbPassword);
             cbMode.Items.AddRange(new object[] { HikvisionMode.RTSP, HikvisionMode.MJPEG, HikvisionMode.Snapshot });
-            AddRow("Підключення:", cbMode, false);
-            AddRow("Порт (0 - типовий):", nudPort, false);
-            AddRow("Канал:", nudChannel, false);
-            cbStream.Items.AddRange(new object[] { "Основний (main)", "Додатковий (sub)", "Третій" });
-            AddRow("Потік:", cbStream, false);
+            AddRow(Interfaces.L.T("Підключення:"), cbMode, false);
+            AddRow(Interfaces.L.T("Порт (0 - типовий):"), nudPort, false);
+            AddRow(Interfaces.L.T("Канал:"), nudChannel, false);
+            cbStream.Items.AddRange(new object[] { Interfaces.L.T("Основний (main)"), Interfaces.L.T("Додатковий (sub)"), Interfaces.L.T("Третій") });
+            AddRow(Interfaces.L.T("Потік:"), cbStream, false);
             lbUrl = AddHint("");
             lbHint = AddHint("");
             AddCommonRows();
@@ -49,13 +49,13 @@ namespace Hikvision
             switch (Mode)
             {
                 case HikvisionMode.RTSP:
-                    lbHint.Text = "RTSP через VLC (TCP). Підходить для камер і реєстраторів Hikvision (на реєстраторі канал = номер камери).";
+                    lbHint.Text = Interfaces.L.T("RTSP через VLC (TCP). Підходить для камер і реєстраторів Hikvision (на реєстраторі канал - це номер камери).");
                     break;
                 case HikvisionMode.MJPEG:
-                    lbHint.Text = "MJPEG через ISAPI. Для вибраного потоку в камері має бути кодування MJPEG (зазвичай додатковий потік).";
+                    lbHint.Text = Interfaces.L.T("MJPEG через ISAPI. Для вибраного потоку в камері має бути кодування MJPEG (зазвичай додатковий потік).");
                     break;
                 case HikvisionMode.Snapshot:
-                    lbHint.Text = "Кадр за кадром через ISAPI: працює майже завжди, але повільно.";
+                    lbHint.Text = Interfaces.L.T("Кадр за кадром через ISAPI: працює майже завжди, але повільно.");
                     break;
             }
         }

@@ -14,6 +14,7 @@ namespace VideoServer.UserInterface
         internal AddCameraForm(CameraCollection camers)
         {
             InitializeComponent();
+            Interfaces.L.Apply(this);
             this.camers = camers;
 
             if (camers==null)
@@ -42,7 +43,7 @@ namespace VideoServer.UserInterface
             {
                 if (camers[cbCameraType.SelectedIndex].ISourceAdaptee.CameraName == "")
                 {
-                    MessageBox.Show("Введіть назву камери");
+                    MessageBox.Show(Interfaces.L.T("Введіть назву камери"));
                     return;
                 }
                 foreach (Camera camera in camers)
@@ -85,7 +86,7 @@ namespace VideoServer.UserInterface
                     camera.NewFrame += new CameraEventHandler(AddCameraForm_NewFrame);
                     camera.StartPreview();
                     previewing = true;
-                    btCheck.Text = "Відключити";
+                    btCheck.Text = Interfaces.L.T("Відключити");
                     cbCameraType.Enabled = false;
                     pnCameraForm.Enabled = false;
                 }
@@ -110,7 +111,7 @@ namespace VideoServer.UserInterface
                 camera.NewFrame -= new CameraEventHandler(AddCameraForm_NewFrame);
             }
             previewing = false;
-            btCheck.Text = "Перевірити";
+            btCheck.Text = Interfaces.L.T("Перевірити");
             cbCameraType.Enabled = true;
             pnCameraForm.Enabled = true;
         }
@@ -130,6 +131,7 @@ namespace VideoServer.UserInterface
                 {
                     pnCameraForm.Controls.Clear();
                     Control control = (Control)setupPage;
+                    Interfaces.L.Apply(control);
                     pnCameraForm.Controls.Add(control);
                     control.Dock = DockStyle.Fill;
                     control.Show();

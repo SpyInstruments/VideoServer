@@ -199,6 +199,7 @@
     <Compile Include="ISourceAdaptee.cs" />
     <Compile Include="Jpeg.cs" />
     <Compile Include="LocalCaptureDevice.cs" />
+    <Compile Include="Localization.cs" />
     <Compile Include="Mjpeg.cs" />
     <Compile Include="DetectorMotion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -207,6 +208,7 @@
     <Compile Include="SourseTypes.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Lang\en.txt" />
     <None Include="app.config" />
     <None Include="Interfaces.cd" />
     <None Include="packages.config" />

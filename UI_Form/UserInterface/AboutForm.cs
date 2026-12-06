@@ -13,6 +13,7 @@ namespace VideoServer.UserInterface
         public AboutForm()
         {
             InitializeComponent();
+            Interfaces.L.Apply(this);
         }
 
         private void btOk_Click(object sender, EventArgs e)

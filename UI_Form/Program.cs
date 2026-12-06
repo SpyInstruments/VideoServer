@@ -14,6 +14,14 @@ namespace VideoServer
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            try
+            {
+                Interfaces.L.SetLanguage(Interfaces.Settings.LoadLanguage());
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);   // stay in Ukrainian
+            }
             Application.Run(new VideoServer.MainForm());
         }
     }
