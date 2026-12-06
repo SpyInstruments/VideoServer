@@ -94,7 +94,10 @@ namespace Interfaces
                     mediaPlayer.SetVideoFormat("RV32", width, height, pitch);
                     mediaPlayer.SetVideoCallbacks(run.Lock, run.Unlock, run.Display);
 
-                    string playlistUrl = cameraAdapter.SourcePath;
+                    // plugins that build the URL themselves (UpdateSource) give it in Connection
+                    string playlistUrl = String.IsNullOrEmpty(cameraAdapter.Connection)
+                        ? cameraAdapter.SourcePath
+                        : cameraAdapter.Connection;
 
                     // LibVLC event thread: must not block here (no modal UI, no LibVLC calls)
                     mediaPlayer.EncounteredError += (sender, e) =>
@@ -103,11 +106,8 @@ namespace Interfaces
                         run.Stop.Set();
                     };
 
-                    using (var media = new Media(SharedLibVLC, playlistUrl, FromType.FromLocation))
+                    using (var media = CreateMedia(playlistUrl))
                     {
-                        ////media.AddOption(":rate=0.1");
-                        ////media.AddOption(":live-caching=300");
-                        media.AddOption(":drop-late-frames");
                         if (!mediaPlayer.Play(media))
                         {
                             ShowError(run, String.Format("Failed to start playback.\nCamera[{0}]", cameraAdapter.CameraName));
@@ -145,6 +145,27 @@ namespace Interfaces
             }
         }
 
+        private Media CreateMedia(string url)
+        {
+            var media = new Media(SharedLibVLC, url, FromType.FromLocation);
+            //media.AddOption(":rate=0.1");
+            //media.AddOption(":live-caching=300");
+            media.AddOption(":drop-late-frames");
+
+            if (cameraAdapter.SourceType == SourceTypes.RTSP)
+            {
+                // TCP works through NAT / firewalls where RTP over UDP gets lost
+                media.AddOption(":rtsp-tcp");
+                // credentials as options: no escaping problems, not visible in logs
+                if (!String.IsNullOrEmpty(cameraAdapter.Login))
+                {
+                    media.AddOption(":rtsp-user=" + cameraAdapter.Login);
+                    media.AddOption(":rtsp-pwd=" + (cameraAdapter.Password ?? ""));
+                }
+            }
+            return media;
+        }
+
         private void RestartStream(MediaPlayer mediaPlayer, string playlistUrl, Run run)
         {
             if (run.Stop.WaitOne(0))
@@ -156,11 +177,8 @@ namespace Interfaces
                 mediaPlayer.Stop();
                 if (run.Stop.WaitOne(0))
                     return;
-                using (var media = new Media(SharedLibVLC, playlistUrl, FromType.FromLocation))
+                using (var media = CreateMedia(playlistUrl))
                 {
-                    //media.AddOption(":rate=0.1");
-                    //media.AddOption(":live-caching=300");
-                    media.AddOption(":drop-late-frames");
                     mediaPlayer.Play(media);
                 }
             }

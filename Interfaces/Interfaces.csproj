@@ -187,6 +187,11 @@
     <Compile Include="avi\Win32.cs" />
     <Compile Include="CameraAdapter.cs" />
     <Compile Include="CameraM3U8.cs" />
+    <Compile Include="CameraSetupPageBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ExternalSource.cs" />
+    <Compile Include="IFrameSource.cs" />
     <Compile Include="DetectorYOLO.cs" />
     <Compile Include="YoloModel.cs" />
     <Compile Include="Events.cs" />

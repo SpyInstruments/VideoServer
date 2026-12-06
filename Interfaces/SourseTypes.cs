@@ -84,5 +84,16 @@
         /// </summary>
         M3U8,
 
+        /// <summary>
+        /// RTSP stream played by LibVLC (same player as M3U8, RTSP over TCP,
+        /// credentials passed as VLC options instead of the URL)
+        /// </summary>
+        RTSP,
+
+        /// <summary>
+        /// Frames come from the camera plugin itself: its ISourceAdaptee implements IFrameSourceFactory
+        /// </summary>
+        EXTERNAL,
+
     }
 }

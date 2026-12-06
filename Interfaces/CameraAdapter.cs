@@ -222,6 +222,18 @@ namespace Interfaces
             }
         }
 
+        XmlNode configuration = null;
+        /// <summary>
+        /// This camera's own settings node (as saved by its setup page). For preview it is built from the setup page
+        /// </summary>
+        public XmlNode Configuration
+        {
+            get
+            {
+                return configuration;
+            }
+        }
+
         public void SetConfiguration(XmlNode node)
         {
             if (iSourceAdaptee == null)
@@ -271,32 +283,17 @@ namespace Interfaces
 
             if (node.SelectSingleNode("SourceType") != null)
             {
-                string str = node.SelectSingleNode("SourceType").InnerText;
+                string str = node.SelectSingleNode("SourceType").InnerText.Trim();
 
-                switch (str)
-                {
-                    case "JPEG":
-                        {
-                            sourceType = SourceTypes.JPEG;
-                        }
-                        break;
-                    case "MJPEG":
-                        {
-                            sourceType = SourceTypes.MJPEG;
-                        }
-                        break;
-                    case "LOCAL":
-                        {
-                            sourceType = SourceTypes.LOCAL;
-                        }
-                        break;
-                    case "M3U8":
-                        {
-                            sourceType = SourceTypes.M3U8;
-                        }
-                        break;
-                }
+                // unknown values (e.g. a type from a newer version) keep the previous value
+                if (Enum.TryParse(str, true, out SourceTypes parsed) &&
+                    Enum.IsDefined(typeof(SourceTypes), parsed))
+                    sourceType = parsed;
             }
+
+            // own copy: the plugin instance is shared by all cameras of its type,
+            // IFrameSourceFactory reads this camera's settings from here
+            configuration = node.CloneNode(true);
 
             iSourceAdaptee.SetConfiguration(node);
 
@@ -307,36 +304,7 @@ namespace Interfaces
         public void Start()
         {
 
-            switch (sourceType)
-            {
-                case SourceTypes.JPEG:
-                    {
-                        sourceFormater = new Jpeg();
-                    }
-                    break;
-                case SourceTypes.MJPEG:
-                    {
-                        sourceFormater = new Mjpeg();
-                    }
-                    break;
-                case SourceTypes.LOCAL:
-                    {
-                        sourceFormater = new LocalCaptureDevice();
-                    }
-                    break;
-                case SourceTypes.M3U8:
-                    {
-                        sourceFormater = new CameraM3U8();
-                    }
-                    break;
-            }
-
-            if (sourceFormater != null)
-            {
-                sourceFormater.CameraAdapter = this;
-                sourceFormater.NewFrame += new CameraEventHandler(sourceFormat_NewFrame);
-                sourceFormater.Start();
-            }
+            StartFormater();
 
         }
 
@@ -357,6 +325,30 @@ namespace Interfaces
             sourceType = iSourceAdaptee.SourceType;
             sourcePath = iSourceAdaptee.SourcePath;
 
+            // settings typed in the setup page, not saved yet
+            if (iSourceAdaptee.ISetupPage != null)
+            {
+                try
+                {
+                    XmlNode node = new XmlDocument().CreateElement("Camera");
+                    iSourceAdaptee.ISetupPage.GetConfiguration(ref node);
+                    configuration = node;
+                }
+                catch (Exception ex)
+                {
+                    // older setup pages build XML by string concatenation ('&' in a URL breaks it);
+                    // only EXTERNAL sources need this node, the others keep working without it
+                    Console.WriteLine(ex.Message);
+                    configuration = null;
+                }
+            }
+
+            StartFormater();
+
+        }
+
+        void StartFormater()
+        {
             switch (sourceType)
             {
                 case SourceTypes.JPEG:
@@ -375,8 +367,19 @@ namespace Interfaces
                     }
                     break;
                 case SourceTypes.M3U8:
+                case SourceTypes.RTSP:
                     {
                         sourceFormater = new CameraM3U8();
+                    }
+                    break;
+                case SourceTypes.EXTERNAL:
+                    {
+                        sourceFormater = new ExternalSource();
+                    }
+                    break;
+                default:
+                    {
+                        sourceFormater = null;
                     }
                     break;
             }
@@ -387,7 +390,6 @@ namespace Interfaces
                 sourceFormater.NewFrame += new CameraEventHandler(sourceFormat_NewFrame);
                 sourceFormater.Start();
             }
-
         }
 
         public void Stop()
