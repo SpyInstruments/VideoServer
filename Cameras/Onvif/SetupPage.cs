@@ -8,6 +8,8 @@ using Interfaces;
 
 namespace Onvif
 {
+    // built in code (AddRow / AddHint in the constructor): open as code, not in the designer
+    [System.ComponentModel.DesignerCategory("Code")]
     public class SetupPage : CameraSetupPageBase
     {
         readonly Button btFind = new Button { Text = Interfaces.L.T("Знайти камери"), AutoSize = true };

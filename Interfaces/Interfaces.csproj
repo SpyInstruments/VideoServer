@@ -188,7 +188,7 @@
     <Compile Include="CameraAdapter.cs" />
     <Compile Include="CameraM3U8.cs" />
     <Compile Include="CameraSetupPageBase.cs">
-      <SubType>UserControl</SubType>
+      <SubType>Code</SubType>
     </Compile>
     <Compile Include="ExternalSource.cs" />
     <Compile Include="IFrameSource.cs" />

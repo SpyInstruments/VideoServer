@@ -12,6 +12,7 @@ namespace Interfaces
     /// A plugin derives from it, adds its own rows with AddRow() in its constructor, then calls AddCommonRows().
     /// Builds the layout in code and escapes the XML it writes.
     /// </summary>
+    [System.ComponentModel.DesignerCategory("Code")]
     public class CameraSetupPageBase : UserControl, ISetupPage
     {
         static readonly string[] YoloObjects = { "car", "bus", "truck", "train", "human", "bicecle" };

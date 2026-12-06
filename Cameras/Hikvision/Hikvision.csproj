@@ -37,7 +37,7 @@
     <Compile Include="HikvisionCamera.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SetupPage.cs">
-      <SubType>UserControl</SubType>
+      <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>

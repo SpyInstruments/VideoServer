@@ -6,6 +6,8 @@ using Interfaces;
 
 namespace Hikvision
 {
+    // built in code (AddRow / AddHint in the constructor): open as code, not in the designer
+    [System.ComponentModel.DesignerCategory("Code")]
     public class SetupPage : CameraSetupPageBase
     {
         readonly TextBox tbHost = new TextBox();
