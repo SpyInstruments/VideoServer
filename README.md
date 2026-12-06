@@ -7,6 +7,7 @@ VideoServer provides a modular framework for connecting to IP cameras, capturing
 ## Features
 - Connects to IP cameras via HTTP (JPEG / MJPEG), RTSP and HLS (M3U8)
 - **ONVIF**: finds cameras in the local network and gets their stream addresses — most modern cameras of any brand
+- **Hikvision cameras and recorders**: RTSP, ISAPI MJPEG, snapshots
 - **Dahua cameras and recorders**: RTSP, HTTP MJPEG, snapshots (NetSDK in Debug builds)
 - **Cameras from a web link**: any page with video, opened like in a browser and captured frame by frame
 - Real‑time video stream acquisition, recording to disk
@@ -21,6 +22,7 @@ VideoServer provides a modular framework for connecting to IP cameras, capturing
 |--------|----------------------|-----------------|
 | **Onvif** | ONVIF camera | WS-Discovery search, media profiles, RTSP (LibVLC) or snapshots |
 | **IPCamera** | IP camera | Any URL: JPEG, MJPEG, M3U8 / RTSP (LibVLC) |
+| **Hikvision** | Hikvision camera | RTSP `/Streaming/Channels/101`, ISAPI MJPEG `httpPreview`, ISAPI snapshot `/picture`; channel and main / sub / third stream |
 | **Dahua** | Dahua camera | RTSP `/cam/realmonitor`, HTTP MJPEG `/cgi-bin/mjpg/video.cgi`, snapshot `/cgi-bin/snapshot.cgi`; channel and main / sub stream |
 | **WebCamera** | Web camera (link) | Web page in a hidden WebView2, captured 1–25 times a second; optional CSS selector to crop the player |
 | **Axis** | Axis web camera | MJPEG |
@@ -65,7 +67,7 @@ into a `DahuaSDK` subfolder, or into the folder named by the `DAHUA_NETSDK_DIR` 
 |-----------|-------------|
 | **UI_Form** | WinForms application (`VideoServer.exe`): main window, camera grid, settings, map |
 | **Interfaces** | Plugin interfaces, stream readers (JPEG, MJPEG, LibVLC, DirectShow), recording, motion detection, YOLO |
-| **Cameras/** | Camera plugins, one project / DLL each: IPCamera, Dahua, WebCamera, Axis, DLink, Panasonic, LocalCapture |
+| **Cameras/** | Camera plugins, one project / DLL each: IPCamera, Onvif, Hikvision, Dahua, WebCamera, Axis, DLink, Panasonic, LocalCapture |
 | **Setup** | MSI installer project (`Setup.vdproj`) |
 | **VideoServer** | Solution file (`VideoServer.sln`) |
 | **.github/workflows** | CI: builds the installer and publishes releases |

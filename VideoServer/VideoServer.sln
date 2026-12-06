@@ -14,6 +14,7 @@ Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup", "..\Setup\Setup.vdp
 		{920ED114-72FF-4124-8DC5-934E627879A0} = {920ED114-72FF-4124-8DC5-934E627879A0}
 		{72D4EC19-7B74-4AE5-B414-2CE30984DA0E} = {72D4EC19-7B74-4AE5-B414-2CE30984DA0E}
 		{72A2A217-4649-489A-B107-5C9C3C27E117} = {72A2A217-4649-489A-B107-5C9C3C27E117}
+		{FF18B78E-59E9-45AF-8CF5-80DE10AA48DD} = {FF18B78E-59E9-45AF-8CF5-80DE10AA48DD}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Interfaces", "..\Interfaces\Interfaces.csproj", "{78E56702-1926-4F72-938C-935293779AA2}"
@@ -35,6 +36,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebCamera", "..\Cameras\WebCamera\WebCamera.csproj", "{72D4EC19-7B74-4AE5-B414-2CE30984DA0E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Onvif", "..\Cameras\Onvif\Onvif.csproj", "{72A2A217-4649-489A-B107-5C9C3C27E117}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hikvision", "..\Cameras\Hikvision\Hikvision.csproj", "{FF18B78E-59E9-45AF-8CF5-80DE10AA48DD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -86,6 +89,10 @@ Global
 		{72A2A217-4649-489A-B107-5C9C3C27E117}.Debug|x64.Build.0 = Debug|x64
 		{72A2A217-4649-489A-B107-5C9C3C27E117}.Release|x64.ActiveCfg = Release|x64
 		{72A2A217-4649-489A-B107-5C9C3C27E117}.Release|x64.Build.0 = Release|x64
+		{FF18B78E-59E9-45AF-8CF5-80DE10AA48DD}.Debug|x64.ActiveCfg = Debug|x64
+		{FF18B78E-59E9-45AF-8CF5-80DE10AA48DD}.Debug|x64.Build.0 = Debug|x64
+		{FF18B78E-59E9-45AF-8CF5-80DE10AA48DD}.Release|x64.ActiveCfg = Release|x64
+		{FF18B78E-59E9-45AF-8CF5-80DE10AA48DD}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
