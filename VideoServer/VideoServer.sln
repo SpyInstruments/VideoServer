@@ -11,6 +11,7 @@ Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup", "..\Setup\Setup.vdp
 		{F52CE7D2-DA3F-4646-B549-CEC971CC69AD} = {F52CE7D2-DA3F-4646-B549-CEC971CC69AD}
 		{B7ACE875-5238-4734-86E9-200203F26FB7} = {B7ACE875-5238-4734-86E9-200203F26FB7}
 		{83D610D9-FD80-4E91-93F1-775EDB3B9C42} = {83D610D9-FD80-4E91-93F1-775EDB3B9C42}
+		{72D4EC19-7B74-4AE5-B414-2CE30984DA0E} = {72D4EC19-7B74-4AE5-B414-2CE30984DA0E}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Interfaces", "..\Interfaces\Interfaces.csproj", "{78E56702-1926-4F72-938C-935293779AA2}"
@@ -26,6 +27,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VideoServerUI", "..\UI_Form\VideoServerUI.csproj", "{900D8BE3-A403-4DCC-B4C5-C37055F1D75D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalCapture", "..\Cameras\LocalCapture\LocalCapture.csproj", "{83D610D9-FD80-4E91-93F1-775EDB3B9C42}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebCamera", "..\Cameras\WebCamera\WebCamera.csproj", "{72D4EC19-7B74-4AE5-B414-2CE30984DA0E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -65,6 +68,10 @@ Global
 		{83D610D9-FD80-4E91-93F1-775EDB3B9C42}.Debug|x64.Build.0 = Debug|x64
 		{83D610D9-FD80-4E91-93F1-775EDB3B9C42}.Release|x64.ActiveCfg = Release|x64
 		{83D610D9-FD80-4E91-93F1-775EDB3B9C42}.Release|x64.Build.0 = Release|x64
+		{72D4EC19-7B74-4AE5-B414-2CE30984DA0E}.Debug|x64.ActiveCfg = Debug|x64
+		{72D4EC19-7B74-4AE5-B414-2CE30984DA0E}.Debug|x64.Build.0 = Debug|x64
+		{72D4EC19-7B74-4AE5-B414-2CE30984DA0E}.Release|x64.ActiveCfg = Release|x64
+		{72D4EC19-7B74-4AE5-B414-2CE30984DA0E}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
