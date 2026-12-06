@@ -15,4 +15,4 @@ using System.Runtime.InteropServices;
 [assembly: Guid("2710372c-fdf2-4986-bea3-8570147ef993")]
 
 [assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
