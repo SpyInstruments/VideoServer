@@ -114,7 +114,10 @@ namespace Interfaces
                 WatchChanges(child);
         }
 
-        static Panel Inline(params Control[] controls)
+        /// <summary>
+        /// Several controls in one row (e.g. a text box and a button)
+        /// </summary>
+        protected static Panel Inline(params Control[] controls)
         {
             var panel = new FlowLayoutPanel
             {

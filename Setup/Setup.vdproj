@@ -267,6 +267,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_88712033D12D4D20BB036E3BEE7A7A96"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_A5B2B5018ECD4EA78CF3A545CDC2DBB7"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1061,6 +1067,37 @@
                     }
                 }
             "SourcePath" = "8:..\\bin\\Release\\WebCamera.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_220287C81BBF4D47B581A1C409DB15AA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_88712033D12D4D20BB036E3BEE7A7A96"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:Onvif, Version=1.0.0.0, Culture=neutral, processorArchitecture=AMD64"
+                "ScatterAssemblies"
+                {
+                    "_88712033D12D4D20BB036E3BEE7A7A96"
+                    {
+                    "Name" = "8:Onvif.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:..\\bin\\Release\\Onvif.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_220287C81BBF4D47B581A1C409DB15AA"
