@@ -130,8 +130,8 @@
             "Вівторок",
             "Середа",
             "Четвер",
-            "П\'ятница",
-            "Субота ",
+            "П\'ятниця",
+            "Субота",
             "Неділя"});
             this.lbxWeek.Location = new System.Drawing.Point(5, 10);
             this.lbxWeek.Margin = new System.Windows.Forms.Padding(4);

@@ -271,7 +271,7 @@
             this.cbhSave.Name = "cbhSave";
             this.cbhSave.Size = new System.Drawing.Size(181, 21);
             this.cbhSave.TabIndex = 15;
-            this.cbhSave.Text = "Зберігати потік в файл";
+            this.cbhSave.Text = "Зберігати потік у файл";
             this.cbhSave.UseVisualStyleBackColor = true;
             this.cbhSave.CheckedChanged += new System.EventHandler(this.cbhSave_CheckedChanged);
             // 

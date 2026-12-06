@@ -186,13 +186,13 @@
             this.contextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.setTimeToolStripMenuItem});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(385, 42);
+            this.contextMenuStrip.Size = new System.Drawing.Size(378, 42);
             // 
             // setTimeToolStripMenuItem
             // 
             this.setTimeToolStripMenuItem.Name = "setTimeToolStripMenuItem";
-            this.setTimeToolStripMenuItem.Size = new System.Drawing.Size(384, 38);
-            this.setTimeToolStripMenuItem.Text = "Установить график работы";
+            this.setTimeToolStripMenuItem.Size = new System.Drawing.Size(377, 38);
+            this.setTimeToolStripMenuItem.Text = "Встановити графік роботи";
             // 
             // AddViewForm
             // 

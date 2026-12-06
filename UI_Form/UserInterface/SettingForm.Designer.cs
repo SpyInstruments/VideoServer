@@ -63,7 +63,7 @@
             this.gbMotionDetection.Size = new System.Drawing.Size(688, 95);
             this.gbMotionDetection.TabIndex = 0;
             this.gbMotionDetection.TabStop = false;
-            this.gbMotionDetection.Text = "Детектор Руху";
+            this.gbMotionDetection.Text = "Детектор руху";
             // 
             // btSetDetectionLevel
             // 
@@ -145,7 +145,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(138, 25);
             this.label2.TabIndex = 3;
-            this.label2.Text = "Шлях до текі";
+            this.label2.Text = "Шлях до теки";
             // 
             // lbDisk
             // 
@@ -176,7 +176,7 @@
             this.cbxGlobalPath.Name = "cbxGlobalPath";
             this.cbxGlobalPath.Size = new System.Drawing.Size(374, 29);
             this.cbxGlobalPath.TabIndex = 0;
-            this.cbxGlobalPath.Text = "Зберігати файли в однному місці";
+            this.cbxGlobalPath.Text = "Зберігати файли в одному місці";
             this.cbxGlobalPath.UseVisualStyleBackColor = true;
             this.cbxGlobalPath.CheckedChanged += new System.EventHandler(this.cbxGlobalPath_CheckedChanged);
             // 
@@ -212,7 +212,7 @@
             this.btLoad.Name = "btLoad";
             this.btLoad.Size = new System.Drawing.Size(134, 42);
             this.btLoad.TabIndex = 1;
-            this.btLoad.Text = "Загрузити";
+            this.btLoad.Text = "Завантажити";
             this.btLoad.UseVisualStyleBackColor = true;
             this.btLoad.Click += new System.EventHandler(this.btLoad_Click);
             // 

@@ -68,7 +68,7 @@
             this.lbPath.Name = "lbPath";
             this.lbPath.Size = new System.Drawing.Size(179, 17);
             this.lbPath.TabIndex = 17;
-            this.lbPath.Text = "Шлях збереження данних:";
+            this.lbPath.Text = "Шлях збереження даних:";
             this.lbPath.Click += new System.EventHandler(this.lbPath_Click);
             // 
             // tbPath
@@ -93,7 +93,7 @@
             this.cbhSaveMoving.Name = "cbhSaveMoving";
             this.cbhSaveMoving.Size = new System.Drawing.Size(168, 21);
             this.cbhSaveMoving.TabIndex = 16;
-            this.cbhSaveMoving.Text = "Зберегати тільки рух";
+            this.cbhSaveMoving.Text = "Зберігати тільки рух";
             this.cbhSaveMoving.UseVisualStyleBackColor = true;
             this.cbhSaveMoving.CheckedChanged += new System.EventHandler(this.cbhSaveMoving_CheckedChanged);
             // 
@@ -107,7 +107,7 @@
             this.cbhSave.Name = "cbhSave";
             this.cbhSave.Size = new System.Drawing.Size(186, 21);
             this.cbhSave.TabIndex = 15;
-            this.cbhSave.Text = "Зберегати потік в файл";
+            this.cbhSave.Text = "Зберігати потік у файл";
             this.cbhSave.UseVisualStyleBackColor = true;
             this.cbhSave.CheckedChanged += new System.EventHandler(this.cbhSave_CheckedChanged);
             // 
@@ -210,7 +210,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(117, 17);
             this.label4.TabIndex = 26;
-            this.label4.Text = "Тип відеопотока";
+            this.label4.Text = "Тип відеопотоку";
             this.label4.Visible = false;
             // 
             // SetupPage

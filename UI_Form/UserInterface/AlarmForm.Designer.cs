@@ -140,7 +140,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(82, 16);
             this.label2.TabIndex = 7;
-            this.label2.Text = "меньше ніж:";
+            this.label2.Text = "менше ніж:";
             // 
             // label1
             // 
@@ -232,7 +232,7 @@
             this.btAccept.Name = "btAccept";
             this.btAccept.Size = new System.Drawing.Size(268, 28);
             this.btAccept.TabIndex = 0;
-            this.btAccept.Text = "Принять";
+            this.btAccept.Text = "Прийняти";
             this.btAccept.UseVisualStyleBackColor = false;
             this.btAccept.Click += new System.EventHandler(this.btAccept_Click);
             // 

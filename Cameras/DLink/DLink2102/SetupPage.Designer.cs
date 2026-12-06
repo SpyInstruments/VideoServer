@@ -84,7 +84,7 @@
             this.cbhSave.Name = "cbhSave";
             this.cbhSave.Size = new System.Drawing.Size(186, 21);
             this.cbhSave.TabIndex = 36;
-            this.cbhSave.Text = "Зберегати потік в файл";
+            this.cbhSave.Text = "Зберігати потік у файл";
             this.cbhSave.UseVisualStyleBackColor = true;
             this.cbhSave.CheckedChanged += new System.EventHandler(this.cbhSave_CheckedChanged);
             // 
@@ -128,7 +128,7 @@
             this.cbhSaveMoving.Name = "cbhSaveMoving";
             this.cbhSaveMoving.Size = new System.Drawing.Size(168, 21);
             this.cbhSaveMoving.TabIndex = 37;
-            this.cbhSaveMoving.Text = "Зберегати тільки рух";
+            this.cbhSaveMoving.Text = "Зберігати тільки рух";
             this.cbhSaveMoving.UseVisualStyleBackColor = true;
             this.cbhSaveMoving.CheckedChanged += new System.EventHandler(this.cbhSaveMoving_CheckedChanged);
             // 
@@ -196,7 +196,7 @@
             this.lbFilePath.Name = "lbFilePath";
             this.lbFilePath.Size = new System.Drawing.Size(179, 17);
             this.lbFilePath.TabIndex = 38;
-            this.lbFilePath.Text = "Шлях збереження данних:";
+            this.lbFilePath.Text = "Шлях збереження даних:";
             // 
             // tbName
             // 

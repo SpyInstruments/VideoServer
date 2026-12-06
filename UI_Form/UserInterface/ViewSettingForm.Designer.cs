@@ -247,7 +247,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(76, 20);
             this.label5.TabIndex = 9;
-            this.label5.Text = "Строки";
+            this.label5.Text = "Рядки";
             // 
             // label6
             // 
@@ -259,7 +259,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(82, 20);
             this.label6.TabIndex = 8;
-            this.label6.Text = "Столбці";
+            this.label6.Text = "Стовпці";
             // 
             // panel1
             // 
