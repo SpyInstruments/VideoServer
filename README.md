@@ -6,6 +6,7 @@ VideoServer provides a modular framework for connecting to IP cameras, capturing
 
 ## Features
 - Connects to IP cameras via HTTP (JPEG / MJPEG), RTSP and HLS (M3U8)
+- **ONVIF**: finds cameras in the local network and gets their stream addresses — most modern cameras of any brand
 - **Dahua cameras and recorders**: RTSP, HTTP MJPEG, snapshots (NetSDK in Debug builds)
 - **Cameras from a web link**: any page with video, opened like in a browser and captured frame by frame
 - Real‑time video stream acquisition, recording to disk
@@ -18,6 +19,7 @@ VideoServer provides a modular framework for connecting to IP cameras, capturing
 ## Supported cameras
 | Plugin | Camera type in the UI | How it connects |
 |--------|----------------------|-----------------|
+| **Onvif** | ONVIF camera | WS-Discovery search, media profiles, RTSP (LibVLC) or snapshots |
 | **IPCamera** | IP camera | Any URL: JPEG, MJPEG, M3U8 / RTSP (LibVLC) |
 | **Dahua** | Dahua camera | RTSP `/cam/realmonitor`, HTTP MJPEG `/cgi-bin/mjpg/video.cgi`, snapshot `/cgi-bin/snapshot.cgi`; channel and main / sub stream |
 | **WebCamera** | Web camera (link) | Web page in a hidden WebView2, captured 1–25 times a second; optional CSS selector to crop the player |
@@ -27,6 +29,17 @@ VideoServer provides a modular framework for connecting to IP cameras, capturing
 | **LocalCapture** | Local Capture Device | DirectShow (USB / built-in cameras) |
 
 Recording, motion detection and YOLO work the same way for every camera type.
+
+### ONVIF camera
+ONVIF is the open standard most IP cameras and recorders support (Dahua, Hikvision, Uniview, Reolink, Axis, ...).
+**Знайти камери** sends a WS-Discovery probe to the local network and lists the cameras that answer;
+**Підключитися** logs in (WS-Security digest with the camera's clock, or HTTP Digest), reads the device model and
+the media profiles with their RTSP and snapshot addresses. Pick a profile and RTSP or snapshots; the addresses are
+saved with the camera, so starting does not depend on ONVIF calls.
+If the camera reports stream addresses with another IP (behind NAT / port forwarding), turn on
+*Підставляти IP з адреси*. ONVIF is often disabled by default or needs a separate user in the camera's network settings.
+
+![Add camera: ONVIF (test emulator)](docs/images/add-camera-onvif.png)
 
 ### Web camera (link)
 Give the address of a page as you would open it in a browser. The page is rendered off screen by
