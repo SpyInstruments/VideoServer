@@ -13,12 +13,19 @@ namespace Panasonic
         
         string sourcePath = "";
         XmlNode node = null;
-        string geolocationXml = ""; // keep <Geolocation> tag unchanged
+        readonly GeolocationBox geolocation;
       
         public SetupPage()
         {
            
             InitializeComponent();
+
+            // under the last row of the designer layout
+            geolocation = new GeolocationBox(() => tbName.Text) { Location = new System.Drawing.Point(245, 307) };
+            geolocation.CoordinatesChanged += (s, e) => StateChanged?.Invoke(this, EventArgs.Empty);
+            Controls.Add(new Label { Text = L.T("Широта / довгота:"), AutoSize = true, Location = new System.Drawing.Point(40, 314), ForeColor = label1.ForeColor, Font = label1.Font });
+            Controls.Add(geolocation);
+
             cbTypeStream.SelectedIndex = 1;
             cbResolution.SelectedIndex = 1;
             cbQuality.SelectedIndex = 1;
@@ -91,14 +98,14 @@ namespace Panasonic
                "<Quality>" + cbQuality.Text + "</Quality>"+
                "<Resolution>" + cbResolution.Text + "</Resolution>"+
                "<FrameFrequncy>" +  cbPeriod.Text + "</FrameFrequncy>" +
-               geolocationXml;
+               geolocation.ToXml();
 
             
 		}
 
         public void SetConfiguration(XmlNode node)
         {
-            geolocationXml = node.SelectSingleNode("Geolocation")?.OuterXml ?? "";
+            geolocation.LoadFrom(node);
 
             if (node.SelectSingleNode("CameraName") != null)
                 tbName.Text = node.SelectSingleNode("CameraName").InnerText;
