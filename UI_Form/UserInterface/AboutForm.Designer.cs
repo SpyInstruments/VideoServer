@@ -30,12 +30,15 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutForm));
             this.gbAbout = new System.Windows.Forms.GroupBox();
+            this.lbAuthors = new System.Windows.Forms.Label();
             this.btOk = new System.Windows.Forms.Button();
+            this.gbAbout.SuspendLayout();
             this.SuspendLayout();
             // 
             // gbAbout
             // 
             this.gbAbout.BackColor = System.Drawing.Color.Gray;
+            this.gbAbout.Controls.Add(this.lbAuthors);
             this.gbAbout.Location = new System.Drawing.Point(13, 13);
             this.gbAbout.Margin = new System.Windows.Forms.Padding(4);
             this.gbAbout.Name = "gbAbout";
@@ -43,6 +46,18 @@
             this.gbAbout.Size = new System.Drawing.Size(443, 153);
             this.gbAbout.TabIndex = 0;
             this.gbAbout.TabStop = false;
+            // 
+            // lbAuthors
+            // 
+            this.lbAuthors.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lbAuthors.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lbAuthors.ForeColor = System.Drawing.Color.White;
+            this.lbAuthors.Location = new System.Drawing.Point(4, 19);
+            this.lbAuthors.Name = "lbAuthors";
+            this.lbAuthors.Size = new System.Drawing.Size(435, 130);
+            this.lbAuthors.TabIndex = 0;
+            this.lbAuthors.Text = "Програму написав Claude\nза допомогою М.С.";
+            this.lbAuthors.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btOk
             // 
@@ -76,6 +91,7 @@
             this.Name = "AboutForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Про програму";
+            this.gbAbout.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -83,6 +99,7 @@
         #endregion
 
         private System.Windows.Forms.GroupBox gbAbout;
+        private System.Windows.Forms.Label lbAuthors;
         private System.Windows.Forms.Button btOk;
     }
 }

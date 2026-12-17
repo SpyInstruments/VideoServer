@@ -17,6 +17,8 @@
 Розсунути = Spread out
 Допомога = Help
 Про програму = About
+Версія {0} = Version {0}
+Програму написав Claude\nза допомогою М.С. = Written by Claude\nwith the help of M.S.
 Закрити = Close
 У файлі немає камер = There are no cameras in the file
 Додати камери = Add cameras
