@@ -13,9 +13,9 @@ using Microsoft.Web.WebView2.WinForms;
 namespace VideoServer.UserInterface
 {
     /// <summary>
-    /// Map with all cameras from settings (WebView2 + Leaflet + OpenStreetMap).
+    /// Map with all cameras from settings (WebView2 + Leaflet, OpenStreetMap or Esri satellite).
     /// Camera markers can be dragged (as text = camera name) to the view grid,
-    /// the same way as from the cameras list.
+    /// the same way as from the cameras list. A click on a camera raises CameraClicked.
     /// </summary>
     public class CamerasMapForm : Form
     {
@@ -24,7 +24,15 @@ namespace VideoServer.UserInterface
 
         readonly WebView2 webView;
         readonly Label lbInfo;
-        readonly List<CameraPoint> cameras;
+        List<CameraPoint> cameras;
+        string mapDir = null;   // set when the browser is ready
+        string shownHtml = null;
+        bool closed = false;
+
+        /// <summary>
+        /// Click on a camera, the argument is the camera name
+        /// </summary>
+        public event Action<string> CameraClicked;
 
         class CameraPoint
         {
@@ -33,7 +41,7 @@ namespace VideoServer.UserInterface
             public double? Longitude;
         }
 
-        public CamerasMapForm(XmlDocument setting)
+        public CamerasMapForm(XmlDocument setting, string info = null)
         {
             cameras = ReadCameras(setting);
 
@@ -50,13 +58,41 @@ namespace VideoServer.UserInterface
                 Height = 28,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Padding = new Padding(8, 0, 0, 0),
-                Text = Interfaces.L.T("Перетягніть камеру з мапи в квадрат вікна нагляду")
+                Text = info ?? Interfaces.L.T("Перетягніть камеру з мапи в квадрат вікна нагляду")
             };
 
             Controls.Add(webView);
             Controls.Add(lbInfo);
 
             Load += CamerasMapForm_Load;
+        }
+
+        /// <summary>
+        /// Show the current cameras after the settings were changed
+        /// </summary>
+        public void UpdateCameras(XmlDocument setting)
+        {
+            cameras = ReadCameras(setting);
+            if (mapDir != null)
+                ShowPage();
+        }
+
+        void ShowPage()
+        {
+            string html = BuildHtml();
+            if (html == shownHtml)
+                return; // nothing changed, keep the map position
+
+            File.WriteAllText(Path.Combine(mapDir, PageName), html, Encoding.UTF8);
+            webView.CoreWebView2.Navigate("https://" + VirtualHost + "/" + PageName);
+            shownHtml = html;
+        }
+
+        void WebMessageReceived(object sender, CoreWebView2WebMessageReceivedEventArgs e)
+        {
+            string name = e.TryGetWebMessageAsString();
+            // not from inside the WebView2 event: the handler may show a message box
+            BeginInvoke(new Action(() => CameraClicked?.Invoke(name)));
         }
 
         static List<CameraPoint> ReadCameras(XmlDocument setting)
@@ -84,6 +120,13 @@ namespace VideoServer.UserInterface
             return list;
         }
 
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            // before the browser is disposed: a start in progress is aborted with an exception then
+            closed = true;
+            base.OnFormClosed(e);
+        }
+
         async void CamerasMapForm_Load(object sender, EventArgs e)
         {
             try
@@ -91,20 +134,25 @@ namespace VideoServer.UserInterface
                 string baseDir = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                     "VideoServer");
-                string mapDir = Path.Combine(baseDir, "map");
-                Directory.CreateDirectory(mapDir);
-                File.WriteAllText(Path.Combine(mapDir, PageName), BuildHtml(), Encoding.UTF8);
+                string dir = Path.Combine(baseDir, "map");
+                Directory.CreateDirectory(dir);
 
                 var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(baseDir, "WebView2"));
                 await webView.EnsureCoreWebView2Async(env);
+                if (closed)
+                    return; // closed while the browser was starting
 
                 // served from https://videoserver.map/ so tile requests carry a proper Referer
                 webView.CoreWebView2.SetVirtualHostNameToFolderMapping(
-                    VirtualHost, mapDir, CoreWebView2HostResourceAccessKind.Allow);
-                webView.CoreWebView2.Navigate("https://" + VirtualHost + "/" + PageName);
+                    VirtualHost, dir, CoreWebView2HostResourceAccessKind.Allow);
+                webView.CoreWebView2.WebMessageReceived += WebMessageReceived;
+                mapDir = dir;
+                ShowPage();
             }
             catch (Exception ex)
             {
+                if (closed)
+                    return;
                 MessageBox.Show(this,
                     Interfaces.L.T("Не вдалося відкрити мапу.\n") +
                     Interfaces.L.T("Перевірте, що встановлено Microsoft Edge WebView2 Runtime.\n\n") + ex.Message,
@@ -178,10 +226,40 @@ namespace VideoServer.UserInterface
   var cameras = " + data + @";
 
   var map = L.map('map');
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(map);
+
+  function esri(service, z) {
+    // above zoom 18 satellite photos are missing in many places: enlarge the last level
+    return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/' + service + '/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, maxNativeZoom: 18, zIndex: z,
+      attribution: 'Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+    });
+  }
+  var mapTypes = {
+    scheme: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }),
+    satellite: esri('World_Imagery', 1),
+    hybrid: L.layerGroup([
+      esri('World_Imagery', 1),
+      esri('Reference/World_Transportation', 2),
+      esri('Reference/World_Boundaries_and_Places', 3)
+    ])
+  };
+
+  // the chosen map type is remembered in the browser profile
+  var savedType = localStorage.getItem('mapType');
+  (mapTypes.hasOwnProperty(savedType) ? mapTypes[savedType] : mapTypes.scheme).addTo(map);
+
+  var typeNames = {};
+  typeNames[" + JsString(Interfaces.L.T("Схема")) + @"] = mapTypes.scheme;
+  typeNames[" + JsString(Interfaces.L.T("Супутник")) + @"] = mapTypes.satellite;
+  typeNames[" + JsString(Interfaces.L.T("Гібрид")) + @"] = mapTypes.hybrid;
+  L.control.layers(typeNames, null, { position: 'bottomleft', collapsed: false }).addTo(map);
+  map.on('baselayerchange', function (e) {
+    for (var type in mapTypes)
+      if (mapTypes[type] === e.layer) localStorage.setItem('mapType', type);
+  });
 
   // draggable camera label; payload = camera name as plain text (same as the cameras list)
   function camElement(name) {
@@ -196,6 +274,7 @@ namespace VideoServer.UserInterface
       e.dataTransfer.setData('text/plain', name);
       e.dataTransfer.effectAllowed = 'copy';
     });
+    el.addEventListener('click', function () { window.chrome.webview.postMessage(name); });
     // don't let Leaflet start panning the map when the drag starts on a camera
     L.DomEvent.disableClickPropagation(el);
     L.DomEvent.on(el, 'pointerdown', L.DomEvent.stopPropagation);

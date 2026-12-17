@@ -18,6 +18,7 @@ namespace VideoServer
         UserInterface.AddCameraForm addCameraForm = null;
         UserInterface.ViewSettingForm viewSettingForm = null;
         UserInterface.AddViewForm viewForm = null;
+        UserInterface.CamerasMapForm mapForm = null;
         UserInterface.AboutForm aboutForm = new UserInterface.AboutForm();
         UserInterface.SettingForm settingForm = new VideoServer.UserInterface.SettingForm();
         Hashtable tableIAdaptee = null;
@@ -262,6 +263,8 @@ namespace VideoServer
                 camerasNode.Expand();
             if (viewsExpanded)
                 camerasViewNode.Expand();
+
+            mapForm?.UpdateCameras(_setting);
         }
 
         /// <summary>
@@ -429,6 +432,49 @@ namespace VideoServer
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void mapToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (mapForm == null)
+                {
+                    // separate window (not owned): can stay on a second monitor or go behind the video
+                    mapForm = new UserInterface.CamerasMapForm(_setting, Interfaces.L.T("Клацніть на камеру, щоб відкрити відео"));
+                    mapForm.StartPosition = FormStartPosition.CenterScreen;
+                    mapForm.ShowInTaskbar = true;
+                    mapForm.Icon = Icon;
+                    mapForm.CameraClicked += MapForm_CameraClicked;
+                    mapForm.FormClosed += (s, a) => mapForm = null;
+                    mapForm.Show();
+                    return;
+                }
+
+                if (mapForm.WindowState == FormWindowState.Minimized)
+                    mapForm.WindowState = FormWindowState.Normal;
+                mapForm.Activate();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void MapForm_CameraClicked(string name)
+        {
+            foreach (TreeNode node in treeView.Nodes["1"].Nodes)
+            {
+                if (node.Text.Trim() != name)
+                    continue;
+
+                Activate();
+                if (treeView.SelectedNode == node)
+                    ShowCamera(); // already selected, AfterSelect is not raised
+                else
+                    treeView.SelectedNode = node;
+                return;
             }
         }
 

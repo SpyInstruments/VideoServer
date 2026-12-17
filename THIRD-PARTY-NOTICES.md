@@ -25,4 +25,5 @@ AGPL-3.0. Its complete corresponding source code is this repository at the relea
 |---|---|
 | [Leaflet](https://leafletjs.com/) 1.9.4 (loaded from unpkg.com in map windows) | BSD-2-Clause |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) map tiles and data | ODbL 1.0 — © OpenStreetMap contributors (attribution shown on the map) |
+| [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) and reference layers (satellite and hybrid map) | Esri Master License Agreement / terms of use — © Esri and its data providers (attribution shown on the map) |
 | Microsoft Edge WebView2 Runtime | Microsoft software license (system component, installed separately) |

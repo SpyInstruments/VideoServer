@@ -56,6 +56,7 @@ namespace VideoServer
             this.delViewToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.showViewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.settingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.mapToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.previewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fullToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -113,6 +114,7 @@ namespace VideoServer
             this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cameraToolStripMenuItem,
             this.viewToolStripMenuItem,
+            this.mapToolStripMenuItem,
             this.settingToolStripMenuItem,
             this.previewToolStripMenuItem,
             this.helpToolStripMenuItem});
@@ -198,6 +200,13 @@ namespace VideoServer
             this.settingToolStripMenuItem.Size = new System.Drawing.Size(194, 36);
             this.settingToolStripMenuItem.Text = "Налаштування";
             this.settingToolStripMenuItem.Click += new System.EventHandler(this.settingToolStripMenuItem_Click);
+            // 
+            // mapToolStripMenuItem
+            // 
+            this.mapToolStripMenuItem.Name = "mapToolStripMenuItem";
+            this.mapToolStripMenuItem.Size = new System.Drawing.Size(92, 36);
+            this.mapToolStripMenuItem.Text = "Мапа";
+            this.mapToolStripMenuItem.Click += new System.EventHandler(this.mapToolStripMenuItem_Click);
             // 
             // previewToolStripMenuItem
             // 
@@ -395,6 +404,7 @@ namespace VideoServer
         private System.Windows.Forms.MenuItem cameraInfoItem;
         private System.Windows.Forms.TreeView treeView;
         private VideoServer.Controls.ViewPanel _viewPanel;
+        private System.Windows.Forms.ToolStripMenuItem mapToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem previewToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem fullToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem fitToolStripMenuItem;

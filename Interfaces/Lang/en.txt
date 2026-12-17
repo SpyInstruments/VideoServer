@@ -98,11 +98,15 @@
 Мапа = Map
 Мапа - = Map -
 Мапа камер = Cameras map
+Схема = Scheme
+Супутник = Satellite
+Гібрид = Hybrid
 Скасувати = Cancel
 Вибрати = Select
 Не вдалося відкрити мапу. = Could not open the map.
 Перевірте, що встановлено Microsoft Edge WebView2 Runtime. = Make sure Microsoft Edge WebView2 Runtime is installed.
 Широта: {0:0.######}    Довгота: {1:0.######} = Latitude: {0:0.######}    Longitude: {1:0.######}
+Клацніть на камеру, щоб відкрити відео = Click a camera to open its video
 Клацніть на мапі, щоб вказати розташування камери = Click on the map to set the camera location
 Перетягніть камеру з мапи в квадрат вікна нагляду = Drag a camera from the map into a cell of the surveillance window
 Без координат = No coordinates
