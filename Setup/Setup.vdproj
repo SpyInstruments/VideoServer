@@ -15,6 +15,18 @@
     {
         "Entry"
         {
+        "MsmKey" = "8:_7A2E4C6B8D0F41359B7D5F3E1C0A2846"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_081BDD754D394ECC97DDA9E13A8BBAA5"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1272,6 +1284,46 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7A2E4C6B8D0F41359B7D5F3E1C0A2846"
+            {
+            "SourcePath" = "8:..\\UI_Form\\ico\\SpyInstruments.ico"
+            "TargetName" = "8:SpyInstruments.ico"
+            "Tag" = "8:"
+            "Folder" = "8:_220287C81BBF4D47B581A1C409DB15AA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
+            {
+            "SourcePath" = "8:banner.bmp"
+            "TargetName" = "8:banner.bmp"
+            "Tag" = "8:"
+            "Folder" = "8:_220287C81BBF4D47B581A1C409DB15AA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_069A46E57F0E4AD899623A3321FE7611"
             {
             "SourcePath" = "8:..\\COPYING"
@@ -1725,7 +1777,7 @@
         "Keywords" = "8:"
         "ARPCOMMENTS" = "8:"
         "ARPURLINFOABOUT" = "8:"
-        "ARPPRODUCTICON" = "8:"
+        "ARPPRODUCTICON" = "8:_7A2E4C6B8D0F41359B7D5F3E1C0A2846"
         "ARPIconIndex" = "3:0"
         "SearchPath" = "8:"
         "UseSystemSearchPath" = "11:TRUE"
@@ -1855,7 +1907,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                         }
@@ -1877,7 +1930,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                         }
@@ -1899,7 +1953,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                             "CopyrightWarning"
@@ -1968,7 +2023,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                             "UpdateText"
@@ -2012,7 +2068,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                             "ShowProgress"
@@ -2056,7 +2113,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                             "InstallAllUsersVisible"
@@ -2091,7 +2149,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                             "CopyrightWarning"
@@ -2139,7 +2198,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                         }
@@ -2170,7 +2230,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                             "ShowProgress"
@@ -2214,7 +2275,8 @@
                             "Type" = "3:8"
                             "ContextData" = "8:Bitmap"
                             "Attributes" = "3:4"
-                            "Setting" = "3:1"
+                            "Setting" = "3:2"
+                            "Value" = "8:_5D1F0C7A9B3E4E6F8A2C4B7D9E1F3A50"
                             "UsePlugInResources" = "11:TRUE"
                             }
                         }

@@ -112,6 +112,14 @@ jobs:
           if ($missing.Count) { Write-Host ("::error title=Missing in MSI::" + ($missing -join ', ')); exit 1 }
           Write-Host "All required files are in the installer"
 
+      # the setup project itself has no setting for the icon of setup.exe
+      - name: Set setup.exe icon
+        shell: powershell
+        run: |
+          $exe = Get-ChildItem -Recurse -File -Filter setup.exe | Where-Object FullName -match '\\Release\\' | Select-Object -First 1
+          if (-not $exe) { Write-Host "::error title=Installer file not found::setup.exe"; exit 1 }
+          ./Setup/Set-ExeIcon.ps1 -Exe $exe.FullName -Icon UI_Form/ico/SpyInstruments.ico
+
       # Collect release files in one place so checksums, attestation and release use the same bytes
       - name: Collect installer and checksums
         shell: pwsh

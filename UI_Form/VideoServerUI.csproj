@@ -12,7 +12,7 @@
     <AssemblyName>VideoServer</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
-    <ApplicationIcon>ico\Camera.ico</ApplicationIcon>
+    <ApplicationIcon>ico\SpyInstruments.ico</ApplicationIcon>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
     <UpgradeBackupLocation>
@@ -219,6 +219,7 @@
   <ItemGroup>
     <Content Include="camera.ico" />
     <Content Include="ico\Camera.ico" />
+    <Content Include="ico\SpyInstruments.ico" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Interfaces\Interfaces.csproj">
