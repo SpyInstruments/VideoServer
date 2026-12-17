@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace IPCamera
+namespace Interfaces
 {
     /// <summary>
     /// Map window (WebView2 + Leaflet, OpenStreetMap or Esri satellite) for viewing / choosing camera location

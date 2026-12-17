@@ -28,8 +28,7 @@ namespace Interfaces
         readonly Button btSelectPath = new Button { Text = "...", Width = 32, Enabled = false };
         readonly CheckBox cbxUseYOLO = new CheckBox { Text = Interfaces.L.T("Розпізнавати об'єкти (YOLO)"), AutoSize = true, Enabled = false };
         readonly CheckedListBox clbxObjectsYOLO = new CheckedListBox { Height = 64, Enabled = false, CheckOnClick = true };
-        readonly TextBox tbLatitude = new TextBox { Width = 90 };
-        readonly TextBox tbLongitude = new TextBox { Width = 90 };
+        readonly GeolocationBox geolocation;
 
         /// <summary>
         /// for the designer only
@@ -41,6 +40,7 @@ namespace Interfaces
         public CameraSetupPageBase(string cameraType)
         {
             this.cameraType = cameraType;
+            geolocation = new GeolocationBox(() => tbName.Text);
             AutoScroll = true;
 
             Grid = new TableLayoutPanel
@@ -148,7 +148,7 @@ namespace Interfaces
             AddRow(Interfaces.L.T("Об'єкти:"), clbxObjectsYOLO, false);
             clbxObjectsYOLO.ItemCheck += (s, e) => BeginInvokeIfCreated(OnStateChanged);
 
-            AddRow(Interfaces.L.T("Широта / довгота:"), Inline(tbLatitude, tbLongitude), false);
+            AddRow(Interfaces.L.T("Широта / довгота:"), geolocation, false);
 
             btSelectPath.Click += (s, e) =>
             {
@@ -265,21 +265,7 @@ namespace Interfaces
                 Tag("UseYOLO", cbxUseYOLO.Checked) +
                 Tag("ObjectsYOLO", String.Join(";", yolo)) +
                 SourceXml() +
-                GeolocationXml();
-        }
-
-        string GeolocationXml()
-        {
-            double? lat = CameraAdapter.ParseCoordinate(tbLatitude.Text);
-            double? lon = CameraAdapter.ParseCoordinate(tbLongitude.Text);
-            if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180)
-                return "";
-
-            var ci = CultureInfo.InvariantCulture;
-            return "<Geolocation>" +
-                   Tag("Latitude", lat.Value.ToString("0.######", ci)) +
-                   Tag("Longitude", lon.Value.ToString("0.######", ci)) +
-                   "</Geolocation>";
+                geolocation.ToXml();
         }
 
         public void SetConfiguration(XmlNode node)
@@ -295,8 +281,7 @@ namespace Interfaces
             for (int i = 0; i < clbxObjectsYOLO.Items.Count; i++)
                 clbxObjectsYOLO.SetItemChecked(i, yolo.Contains(clbxObjectsYOLO.Items[i].ToString()));
 
-            tbLatitude.Text = ReadText(node, "Geolocation/Latitude");
-            tbLongitude.Text = ReadText(node, "Geolocation/Longitude");
+            geolocation.LoadFrom(node);
 
             LoadSource(node);
         }

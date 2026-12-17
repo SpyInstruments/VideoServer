@@ -87,6 +87,12 @@
     <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=9.0.0.10, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\VideoServer\packages\Microsoft.Extensions.Logging.Abstractions.9.0.10\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core, Version=1.0.3719.77, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\VideoServer\packages\Microsoft.Web.WebView2.1.0.3719.77\lib\net462\Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms, Version=1.0.3719.77, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\VideoServer\packages\Microsoft.Web.WebView2.1.0.3719.77\lib\net462\Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
     <Reference Include="Mpv.NET, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\VideoServer\packages\Mpv.NET.1.2.0\lib\netstandard2.0\Mpv.NET.dll</HintPath>
     </Reference>
@@ -191,6 +197,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ExternalSource.cs" />
+    <Compile Include="GeolocationBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="IFrameSource.cs" />
     <Compile Include="DetectorYOLO.cs" />
     <Compile Include="YoloModel.cs" />
@@ -200,6 +209,9 @@
     <Compile Include="Jpeg.cs" />
     <Compile Include="LocalCaptureDevice.cs" />
     <Compile Include="Localization.cs" />
+    <Compile Include="MapForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MapTypes.cs" />
     <Compile Include="Mjpeg.cs" />
     <Compile Include="DetectorMotion.cs" />

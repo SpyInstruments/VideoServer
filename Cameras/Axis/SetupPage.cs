@@ -11,11 +11,17 @@ namespace axis
         string sourcePath = "";
         string description = "Axis camera";
         XmlNode node = null;
-        string geolocationXml = ""; // keep <Geolocation> tag unchanged
+        readonly GeolocationBox geolocation;
 
         public SetupPage()
         {
             InitializeComponent();
+
+            // under the last row of the designer layout
+            geolocation = new GeolocationBox(() => tbName.Text) { Location = new System.Drawing.Point(229, 307) };
+            geolocation.CoordinatesChanged += (s, e) => StateChanged?.Invoke(this, EventArgs.Empty);
+            Controls.Add(new Label { Text = L.T("Широта / довгота:"), AutoSize = true, Location = new System.Drawing.Point(40, 314), ForeColor = label1.ForeColor, Font = label1.Font });
+            Controls.Add(geolocation);
             cbTypeStream.SelectedIndex = 0;
             cbResolution.SelectedIndex = 1;
         }
@@ -57,12 +63,12 @@ namespace axis
                "<Password>" + tbPassword.Text + "</Password>" +
                "<SourceType>" + cbTypeStream.Text + "</SourceType>" +
                "<Resolution>" + cbResolution.Text + "</Resolution>" +
-               geolocationXml;
+               geolocation.ToXml();
         }
 
         public void SetConfiguration(XmlNode node)
         {
-            geolocationXml = node.SelectSingleNode("Geolocation")?.OuterXml ?? "";
+            geolocation.LoadFrom(node);
 
             if (node.SelectSingleNode("CameraName") != null)
                 tbName.Text = node.SelectSingleNode("CameraName").InnerText;
