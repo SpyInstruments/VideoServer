@@ -239,6 +239,10 @@ namespace VideoServer
 
         void UpdateTree()
         {
+            // the tree is rebuilt from scratch, so remember which branches were open
+            bool camerasExpanded = treeView.Nodes["1"]?.IsExpanded ?? false;
+            bool viewsExpanded = treeView.Nodes["2"]?.IsExpanded ?? false;
+
             treeView.Nodes.Clear();
             TreeNode camerasNode = treeView.Nodes.Add("1", Interfaces.L.T("Камери"));
             TreeNode camerasViewNode = treeView.Nodes.Add("2", Interfaces.L.T("Вікна нагляду"));
@@ -255,7 +259,11 @@ namespace VideoServer
                 camerasViewNode.Nodes.Add(key.ToString(), node.Attributes["ViewName"].InnerText);
                 key++;
             }
-            return;
+
+            if (camerasExpanded)
+                camerasNode.Expand();
+            if (viewsExpanded)
+                camerasViewNode.Expand();
         }
 
         // Full screen
