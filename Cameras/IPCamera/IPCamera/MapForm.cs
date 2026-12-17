@@ -10,7 +10,7 @@ using Microsoft.Web.WebView2.WinForms;
 namespace IPCamera
 {
     /// <summary>
-    /// Map window (WebView2 + Leaflet + OpenStreetMap) for viewing / choosing camera location
+    /// Map window (WebView2 + Leaflet, OpenStreetMap or Esri satellite) for viewing / choosing camera location
     /// </summary>
     public class MapForm : Form
     {
@@ -23,6 +23,7 @@ namespace IPCamera
 
         double? latitude;
         double? longitude;
+        bool closed = false;
 
         /// <summary>
         /// Selected latitude (valid when DialogResult == OK)
@@ -76,6 +77,13 @@ namespace IPCamera
             Load += MapForm_Load;
         }
 
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            // before the browser is disposed: a start in progress is aborted with an exception then
+            closed = true;
+            base.OnFormClosed(e);
+        }
+
         async void MapForm_Load(object sender, EventArgs e)
         {
             try
@@ -89,6 +97,8 @@ namespace IPCamera
 
                 var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(baseDir, "WebView2"));
                 await webView.EnsureCoreWebView2Async(env);
+                if (closed)
+                    return; // closed while the browser was starting
 
                 // page is served from https://videoserver.map/ so tile requests carry a proper Referer
                 webView.CoreWebView2.SetVirtualHostNameToFolderMapping(
@@ -98,6 +108,8 @@ namespace IPCamera
             }
             catch (Exception ex)
             {
+                if (closed)
+                    return;
                 MessageBox.Show(this,
                     Interfaces.L.T("Не вдалося відкрити мапу.\n") +
                     Interfaces.L.T("Перевірте, що встановлено Microsoft Edge WebView2 Runtime.\n\n") + ex.Message,
@@ -161,10 +173,7 @@ namespace IPCamera
 <script>
   var lat = " + lat + @", lng = " + lon + @";
   var map = L.map('map');
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(map);
+" + Interfaces.MapTypes.Script + @"
 
   var marker = null;
   function send(ll) { window.chrome.webview.postMessage(ll.lat + ';' + ll.lng); }

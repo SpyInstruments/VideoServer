@@ -161,37 +161,13 @@ namespace VideoServer.UserInterface
             }
         }
 
-        static string JsString(string s)
-        {
-            var sb = new StringBuilder("\"");
-            foreach (char c in s)
-            {
-                switch (c)
-                {
-                    case '"': sb.Append("\\\""); break;
-                    case '\\': sb.Append("\\\\"); break;
-                    case '\n': sb.Append("\\n"); break;
-                    case '\r': sb.Append("\\r"); break;
-                    case '\t': sb.Append("\\t"); break;
-                    default:
-                        // escape <, >, & and non-ASCII so the value can't break out of <script>
-                        if (c < 0x20 || c > 0x7e || c == '<' || c == '>' || c == '&')
-                            sb.AppendFormat("\\u{0:x4}", (int)c);
-                        else
-                            sb.Append(c);
-                        break;
-                }
-            }
-            return sb.Append('"').ToString();
-        }
-
         string BuildHtml()
         {
             var ci = CultureInfo.InvariantCulture;
             var items = new List<string>();
             foreach (var c in cameras)
             {
-                items.Add("{name:" + JsString(c.Name) +
+                items.Add("{name:" + MapTypes.JsString(c.Name) +
                           ",lat:" + (c.Latitude.HasValue ? c.Latitude.Value.ToString("R", ci) : "null") +
                           ",lng:" + (c.Longitude.HasValue ? c.Longitude.Value.ToString("R", ci) : "null") + "}");
             }
@@ -227,39 +203,7 @@ namespace VideoServer.UserInterface
 
   var map = L.map('map');
 
-  function esri(service, z) {
-    // above zoom 18 satellite photos are missing in many places: enlarge the last level
-    return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/' + service + '/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, maxNativeZoom: 18, zIndex: z,
-      attribution: 'Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
-    });
-  }
-  var mapTypes = {
-    scheme: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    }),
-    satellite: esri('World_Imagery', 1),
-    hybrid: L.layerGroup([
-      esri('World_Imagery', 1),
-      esri('Reference/World_Transportation', 2),
-      esri('Reference/World_Boundaries_and_Places', 3)
-    ])
-  };
-
-  // the chosen map type is remembered in the browser profile
-  var savedType = localStorage.getItem('mapType');
-  (mapTypes.hasOwnProperty(savedType) ? mapTypes[savedType] : mapTypes.scheme).addTo(map);
-
-  var typeNames = {};
-  typeNames[" + JsString(Interfaces.L.T("Схема")) + @"] = mapTypes.scheme;
-  typeNames[" + JsString(Interfaces.L.T("Супутник")) + @"] = mapTypes.satellite;
-  typeNames[" + JsString(Interfaces.L.T("Гібрид")) + @"] = mapTypes.hybrid;
-  L.control.layers(typeNames, null, { position: 'bottomleft', collapsed: false }).addTo(map);
-  map.on('baselayerchange', function (e) {
-    for (var type in mapTypes)
-      if (mapTypes[type] === e.layer) localStorage.setItem('mapType', type);
-  });
+" + MapTypes.Script + @"
 
   // draggable camera label; payload = camera name as plain text (same as the cameras list)
   function camElement(name) {
@@ -301,7 +245,7 @@ namespace VideoServer.UserInterface
     box.onAdd = function () {
       var div = L.DomUtil.create('div', 'nocoords');
       var title = document.createElement('b');
-      title.textContent = " + JsString(Interfaces.L.T("Без координат")) + @";
+      title.textContent = " + MapTypes.JsString(Interfaces.L.T("Без координат")) + @";
       div.appendChild(title);
       noCoords.forEach(function (c) { div.appendChild(camElement(c.name)); });
       L.DomEvent.disableClickPropagation(div);
