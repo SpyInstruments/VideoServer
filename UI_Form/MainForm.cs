@@ -24,6 +24,9 @@ namespace VideoServer
         Hashtable tableIAdaptee = null;
         Point mainWindowLocation;
         Size mainWindowSize;
+        NotifyIcon trayIcon = null;
+        bool exiting = false;
+        bool trayHintShown = false;
 
 
         public MainForm()
@@ -59,7 +62,80 @@ namespace VideoServer
             settingForm.OnSaveSettingFile += SettingForm_OnSaveSettingFile;
             settingForm.OnLoadSettingFile += SettingForm_OnLoadSettingFile;
             settingForm.OnAddSettingFile += SettingForm_OnAddSettingFile;
+
+            CreateTrayIcon();
         }
+
+        #region Notification area (tray)
+
+        void CreateTrayIcon()
+        {
+            var menu = new ContextMenuStrip(components);
+            var open = menu.Items.Add(Interfaces.L.T("Відкрити"), null, (s, e) => ShowFromTray());
+            open.Font = new Font(open.Font, FontStyle.Bold);
+            menu.Items.Add(Interfaces.L.T("Вийти"), null, (s, e) => ExitProgram());
+
+            trayIcon = new NotifyIcon(components)
+            {
+                Icon = new Icon(Icon, SystemInformation.SmallIconSize),
+                Text = Text,
+                ContextMenuStrip = menu,
+                Visible = true
+            };
+            trayIcon.MouseClick += (s, e) =>
+            {
+                if (e.Button == MouseButtons.Left)
+                    ShowFromTray();
+            };
+        }
+
+        /// <summary>
+        /// The X button hides the window, cameras and recording go on. Exit is in the menu of the tray icon
+        /// </summary>
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (!exiting && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                mapForm?.Close();
+                Hide();
+
+                if (!trayHintShown)
+                {
+                    trayHintShown = true;
+                    trayIcon.ShowBalloonTip(5000, Text,
+                        Interfaces.L.T("Програма працює далі. Щоб вийти, клацніть правою кнопкою на цій іконці."), ToolTipIcon.Info);
+                }
+            }
+            base.OnFormClosing(e);
+        }
+
+        public void ShowFromTray()
+        {
+            Show();
+            if (WindowState == FormWindowState.Minimized)
+                WindowState = FormWindowState.Maximized;
+            Activate();
+        }
+
+        void ExitProgram()
+        {
+            // a dialog is open: show it instead of closing the program under it
+            foreach (Form form in Application.OpenForms)
+            {
+                if (form.Modal)
+                {
+                    ShowFromTray();
+                    form.Activate();
+                    return;
+                }
+            }
+
+            exiting = true;
+            Close();
+        }
+
+        #endregion
 
         /// <summary>
         /// Merge cameras from another settings file into current settings

@@ -12,6 +12,7 @@ VideoServer provides a modular framework for connecting to IP cameras, capturing
 - **Cameras from a web link**: any page with video, opened like in a browser and captured frame by frame
 - Real‑time video stream acquisition, recording to disk
 - WinForms interface for monitoring and control
+- Closing the window hides the program in the notification area, cameras and recording go on; *Exit* is in the menu of the icon there
 - **Camera map** (OpenStreetMap scheme, Esri satellite or hybrid): *Map* in the main menu, a click on a camera opens its video
 - **Ukrainian and English interface**, chosen in *Settings* (applied after a restart)
 - Modular architecture with clear interface boundaries
