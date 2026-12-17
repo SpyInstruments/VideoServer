@@ -247,16 +247,14 @@ namespace VideoServer
             TreeNode camerasNode = treeView.Nodes.Add("1", Interfaces.L.T("Камери"));
             TreeNode camerasViewNode = treeView.Nodes.Add("2", Interfaces.L.T("Вікна нагляду"));
             int key = 3;
-            XmlNode appNode = _setting.SelectSingleNode("/ROOT/Cameras");
-            foreach (XmlNode node in appNode.ChildNodes)
+            foreach (string name in GetSortedNames("/ROOT/Cameras", "CameraName"))
             {
-                camerasNode.Nodes.Add(key.ToString(), node.Attributes["CameraName"].InnerText);
+                camerasNode.Nodes.Add(key.ToString(), name);
                 key++;
             }
-            appNode = _setting.SelectSingleNode("/ROOT/CamerasViews");
-            foreach (XmlNode node in appNode.ChildNodes)
+            foreach (string name in GetSortedNames("/ROOT/CamerasViews", "ViewName"))
             {
-                camerasViewNode.Nodes.Add(key.ToString(), node.Attributes["ViewName"].InnerText);
+                camerasViewNode.Nodes.Add(key.ToString(), name);
                 key++;
             }
 
@@ -264,6 +262,18 @@ namespace VideoServer
                 camerasNode.Expand();
             if (viewsExpanded)
                 camerasViewNode.Expand();
+        }
+
+        /// <summary>
+        /// Names of the child nodes in alphabetical order (the order in the settings file is not changed)
+        /// </summary>
+        System.Collections.Generic.List<string> GetSortedNames(string path, string attribute)
+        {
+            var names = new System.Collections.Generic.List<string>();
+            foreach (XmlNode node in _setting.SelectSingleNode(path).ChildNodes)
+                names.Add(node.Attributes[attribute].InnerText);
+            names.Sort(Win32.StrCmpLogicalW);
+            return names;
         }
 
         // Full screen

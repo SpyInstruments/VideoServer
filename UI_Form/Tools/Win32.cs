@@ -18,6 +18,11 @@ namespace VideoServer.Tools
         public static extern int GetSystemMetrics(
             [MarshalAs(UnmanagedType.I4)] SystemMetrics metric);
 
+        // StrCmpLogicalW - case-insensitive compare used by Explorer,
+        // numbers are compared by value (cam9 goes before cam10)
+        [DllImport("shlwapi.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        public static extern int StrCmpLogicalW(string x, string y);
+
         // System metrics
         public enum SystemMetrics
         {
